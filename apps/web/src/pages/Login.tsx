@@ -1,3 +1,4 @@
+import { photo, SAMPLES } from '../images'
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { CheckCircle2, ShieldCheck, Fingerprint, IdCard } from 'lucide-react'
@@ -80,9 +81,11 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <aside className="brand-panel relative hidden flex-col justify-between overflow-hidden p-10 text-white lg:flex"><div className="aurora" />
-        <Link to="/" className="inline-block self-start rounded-lg bg-white p-3 shadow-card"><Logo small className="!h-28" /></Link>
-        <div>
+      <aside className="brand-panel relative hidden flex-col justify-between overflow-hidden p-10 text-white lg:flex">
+        <img src={photo(SAMPLES[0].id, 1400, 65)} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/55 to-ink/90" />
+        <Link to="/" className="relative z-10 inline-block self-start rounded-lg bg-white p-3 shadow-card"><Logo small className="!h-28" /></Link>
+        <div className="relative z-10">
           <h2 className="text-4xl font-extrabold leading-tight">Everything about every athlete, in one place.</h2>
           <ul className="mt-8 space-y-4 text-white/90">
             {[[IdCard, 'Athlete Passport with sports, medals and academics'], [Fingerprint, 'Instant parent alerts on check-in, late and absence'], [ShieldCheck, 'Secure access for owner, coaches and students']].map(([I, t]: any) => (
@@ -90,7 +93,7 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
             ))}
           </ul>
         </div>
-        <p className="text-sm text-white/70">{SITE.phone} · {SITE.domain}</p>
+        <p className="relative z-10 text-sm text-white/70">{SITE.phone} · {SITE.domain}</p>
       </aside>
 
       <main className="hero-light relative flex items-center justify-center overflow-hidden p-4 sm:p-10">

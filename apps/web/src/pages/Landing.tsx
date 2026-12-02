@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState, FormEvent, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, MapPin, Phone, MessageCircle, ImageOff, X, ArrowUpRight, Swords, Dices, Crown, Dumbbell, CircleDot,
+  ArrowRight, MapPin, Phone, MessageCircle, ImageOff, X, ArrowUpRight, Swords, Dices, Crown, Dumbbell, CircleDot, Target,
   Bell, ShieldCheck, Receipt, IdCard, Trophy, Star, ChevronDown, Smartphone, CheckCircle2, Users, Award, CalendarCheck, Menu,
 } from 'lucide-react'
 import { Logo } from '../components/ui'
 import Carousel from '../components/Carousel'
 import ChatWidget from '../components/ChatWidget'
 import { CountUp, Tilt, Magnetic, SplitWords, ScrollProgress, useScrolled, CursorGlow, Squiggle } from '../components/fx'
-import { CourtArt, CourtKind } from '../components/court'
-import SportStage from '../components/stage'
+import { CourtArt } from '../components/court'
+import { SAMPLES, CREDITS, photo, samplesFor, firstSample } from '../images'
 import { API, useApi, useAuth } from '../lib'
 import { SITE, fullAddress, mapsUrl } from '../site'
 
@@ -18,13 +18,15 @@ const sports = [
   { name: 'Table Tennis', icon: CircleDot, text: 'Structured levels, match play, footwork, spin and tournament preparation.', tag: 'Fast reflexes' },
   { name: 'Carrom', icon: Dices, text: 'Precision, striking control and tournament routines for every age group.', tag: 'Focus and finesse' },
   { name: 'Chess', icon: Crown, text: 'Rated-play coaching, tactics, openings and endgames with result tracking.', tag: 'Strategic mind' },
+  { name: 'Archery', icon: Target, text: 'Stance, release and scoring with safe range routines, for beginners and competitors.', tag: 'Calm precision' },
   { name: 'Physical Fitness', icon: Dumbbell, text: 'Strength, mobility and conditioning built around each sport.', tag: 'Strong foundation' },
 ]
+const numWord = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight']
 const ages = [
-  { name: 'Sub Junior', text: 'The youngest players. Fun drills, basics and a love for the game.', c: 'bg-sky' },
-  { name: 'Cadet', text: 'Technique, discipline and first competitive matches.', c: 'bg-leaf' },
-  { name: 'Junior', text: 'Serious training, rated play and district level events.', c: 'bg-brand' },
-  { name: 'Senior', text: 'Advanced coaching for zonal, state and national circuits.', c: 'bg-flame' },
+  { name: 'Sub Junior', text: 'The youngest players. Fun drills, basics and a love for the game.', c: 'bg-sky', img: 7 },
+  { name: 'Cadet', text: 'Technique, discipline and first competitive matches.', c: 'bg-leaf', img: 4 },
+  { name: 'Junior', text: 'Serious training, rated play and district level events.', c: 'bg-brand', img: 2 },
+  { name: 'Senior', text: 'Advanced coaching for zonal, state and national circuits.', c: 'bg-flame', img: 0 },
 ]
 const pathway = ['Beginner', 'District', 'Zonal', 'State', 'National']
 const features = [
@@ -106,7 +108,6 @@ function TrialForm({ compact, bar, sportList }: { compact?: boolean; bar?: boole
 }
 
 
-const courtOf: CourtKind[] = ['fencing', 'table', 'carrom', 'chess', 'fitness']
 
 /** Desktop: the section pins to the screen and scrolling walks through the five sports, each with its own court. */
 function PinnedSports({ photos }: { photos: any[] }) {
@@ -132,7 +133,7 @@ function PinnedSports({ photos }: { photos: any[] }) {
       <div className="sticky top-0 grid h-screen grid-cols-[1fr_1.1fr] items-center gap-10 overflow-hidden px-8 xl:px-16">
         <div className="aurora" />
         <div className="relative z-10 max-w-xl">
-          <h2 className="text-5xl font-extrabold leading-[1.02] xl:text-6xl">Five sports.<br />One academy.</h2>
+          <h2 className="text-5xl font-extrabold leading-[1.02] xl:text-6xl">{numWord[sports.length]} sports.<br />One academy.</h2>
           <ul className="mt-10 space-y-1">
             {sports.map((s, k) => (
               <li key={s.name}>
@@ -150,9 +151,18 @@ function PinnedSports({ photos }: { photos: any[] }) {
           </div>
         </div>
         <div className="relative z-10 mx-auto w-full max-w-2xl">
-          <CourtArt kind={courtOf[i]} className="w-full" />
-          {ph.length > 0 && (
-            <div key={cur.name} className="rise absolute -bottom-6 -right-2 h-44 w-64 overflow-hidden rounded-2xl border border-white/20 shadow-2xl shadow-black/50 xl:h-52 xl:w-72">
+          <div className="relative aspect-[4/5] max-h-[78vh] overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl shadow-black/60 xl:aspect-[5/5]">
+            {sports.map((sp, k) => {
+              const fb = firstSample(sp.name)
+              const mine = photos.filter((p) => p.sport === sp.name)
+              return <img key={sp.name} src={mine.length ? src(mine[0].key) : photo(fb.id, 1400)} alt={fb.alt} loading={k === 0 ? 'eager' : 'lazy'} style={{ objectPosition: fb.pos }}
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${k === i ? 'scale-100 opacity-100' : 'scale-105 opacity-0'}`} />
+            })}
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/10" />
+            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white"><div className="font-display text-3xl font-extrabold">{cur.name}</div><span className="rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink">{cur.tag}</span></div>
+          </div>
+          {ph.length > 1 && (
+            <div key={cur.name} className="rise absolute -bottom-6 -left-6 h-36 w-52 overflow-hidden rounded-2xl border-2 border-white/30 shadow-2xl shadow-black/50">
               <Carousel className="absolute inset-0" interval={3200} slides={ph.map((p) => ({ id: p.id, src: src(p.key) }))} />
             </div>
           )}
@@ -192,7 +202,7 @@ export default function Landing() {
       <div className="bg-ink text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-3 px-4 py-2 text-center text-xs font-medium sm:text-sm">
           <span className="rounded bg-gold px-2 py-0.5 text-[11px] font-bold text-ink">Admissions open</span>
-          <span className="text-white/80">Fencing, table tennis, carrom, chess and fitness. Book a trial class today.</span>
+          <span className="text-white/80">Fencing, table tennis, carrom, chess, archery and fitness. Book a trial class today.</span>
           <a href="#trial" className="hidden font-semibold text-gold underline-offset-2 hover:underline sm:inline">Book now</a>
         </div>
       </div>
@@ -227,8 +237,8 @@ export default function Landing() {
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 pb-52 pt-10 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:pb-56 lg:pt-14">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold text-ink2"><span className="h-2 w-2 rounded-full bg-flame" />Indoor sports academy, Namakkal</div>
-            <h1 className="mt-6 text-[clamp(2.7rem,6vw,5.6rem)] font-extrabold leading-[.92] tracking-tight" aria-label="Where young athletes train, compete and win."><SplitWords parts={["Where young athletes train,", "compete and win."]} /></h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink2/75">Five sports under one roof, certified coaching for every age category, and an app that keeps coaches, parents and students on the same page.</p>
+            <h1 className="mt-6 text-[clamp(2.6rem,5.2vw,4.9rem)] font-extrabold leading-[.92] tracking-tight" aria-label="Where young athletes train, compete and win."><SplitWords parts={["Where young athletes train,", "compete and win."]} /></h1>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink2/75">Six sports under one roof, certified coaching for every age category, and an app that keeps coaches, parents and students on the same page.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Magnetic><a href="#trial" className="rip inline-flex items-center gap-2 rounded-lg bg-flame px-6 py-3.5 font-bold text-white shadow-lg shadow-flame/30 transition hover:brightness-110">Book a trial class <ArrowRight size={18} /></a></Magnetic>
               <Magnetic><a href={`tel:+${SITE.phoneIntl}`} className="rip inline-flex items-center gap-2 rounded-lg border border-ink/20 bg-white px-6 py-3.5 font-semibold transition hover:border-brand hover:text-brand"><Phone size={18} /> {SITE.phone}</a></Magnetic>
@@ -237,8 +247,22 @@ export default function Landing() {
               {['Certified coaches', 'All age categories', 'Parent app with live alerts'].map((x) => <li key={x} className="flex items-center gap-2"><CheckCircle2 size={16} className="text-leaf" />{x}</li>)}
             </ul>
           </div>
-          <div className="panel-arena relative h-[430px] overflow-hidden rounded-[2rem] shadow-2xl shadow-brand/30 sm:h-[480px] lg:h-[540px]">
-            <SportStage className="absolute inset-0 z-[2]" />
+          <div className="relative h-[430px] sm:h-[480px] lg:h-[540px]">
+            <div className="rise absolute inset-0 right-10 overflow-hidden rounded-[2rem] shadow-2xl shadow-ink/30">
+              <img src={photo(SAMPLES[0].id, 1400)} alt={SAMPLES[0].alt} className="h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-brand/20" />
+              <div className="absolute bottom-5 left-5 right-5 text-white"><div className="font-display text-2xl font-extrabold">Fencing</div><div className="text-sm text-white/80">Epee, foil and sabre</div></div>
+            </div>
+            <div className="rise absolute -right-1 top-8 h-40 w-40 overflow-hidden rounded-2xl border-4 border-page shadow-xl sm:h-48 sm:w-48" style={{ animationDelay: '150ms' }}>
+              <img src={photo(SAMPLES[1].id, 500)} alt={SAMPLES[1].alt} className="h-full w-full object-cover" />
+            </div>
+            <div className="rise absolute -left-3 bottom-24 h-32 w-44 overflow-hidden rounded-2xl border-4 border-page shadow-xl sm:h-36 sm:w-52" style={{ animationDelay: '300ms' }}>
+              <img src={photo(SAMPLES[5].id, 500)} alt={SAMPLES[5].alt} className="h-full w-full object-cover" />
+            </div>
+            <div className="rise absolute -bottom-2 right-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl" style={{ animationDelay: '450ms' }}>
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold text-ink"><Trophy size={20} /></span>
+              <div><div className="font-display text-lg font-extrabold leading-none">District to national</div><div className="mt-1 text-xs text-mute">Pathway tracked for every student</div></div>
+            </div>
           </div>
         </div>
         {/* booking bar */}
@@ -256,7 +280,7 @@ export default function Landing() {
       {/* facts strip overlapping the hero */}
       <div className="relative z-20 mx-auto mt-8 max-w-6xl px-4 sm:px-8">
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-line shadow-xl shadow-navy/10 md:grid-cols-4">
-          {[[Trophy, 5, 'Sports taught'], [Users, 4, 'Age categories'], [Award, 3, 'Levels: District, Zonal, State'], [Smartphone, 'Web + App', 'For parents and coaches']].map(([I, n, l]: any) => (
+          {[[Trophy, sports.length, 'Sports taught'], [Users, 4, 'Age categories'], [Award, 3, 'Levels: District, Zonal, State'], [Smartphone, 'Web + App', 'For parents and coaches']].map(([I, n, l]: any) => (
             <div key={l} className="flex items-center gap-3 bg-white px-5 py-5">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand"><I size={22} /></span>
               <div><div className="font-display text-xl font-extrabold leading-none">{typeof n === "number" ? <CountUp value={n} /> : n}</div><div className="mt-1 text-xs text-mute">{l}</div></div>
@@ -270,7 +294,7 @@ export default function Landing() {
       <section className="mx-auto max-w-7xl px-4 py-24 sm:px-8 lg:hidden">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow>What we teach</Eyebrow>
-          <h2 className="mt-3 text-3xl font-extrabold sm:text-5xl">Five disciplines, one standard</h2>
+          <h2 className="mt-3 text-3xl font-extrabold sm:text-5xl">{numWord[sports.length]} disciplines, one standard</h2>
           <Squiggle className="mx-auto mt-2" />
           <p className="mt-3 text-mute">Every sport is coached by specialists and tracked in the same system, so progress is visible to the family.</p>
         </Reveal>
@@ -282,7 +306,7 @@ export default function Landing() {
               <Reveal key={s.name} delay={i * 60}>
                 <Tilt className="h-full rounded-2xl"><article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white">
                   <div className="relative aspect-[16/10] bg-gradient-to-br from-navy to-navy2">
-                    {ph.length > 0 ? <Carousel className="absolute inset-0" interval={3800 + i * 500} slides={ph.map((p) => ({ id: p.id, src: src(p.key) }))} /> : <div className="grid h-full place-items-center text-white/30"><I size={64} /></div>}
+                    {ph.length > 0 ? <Carousel className="absolute inset-0" interval={3800 + i * 500} slides={ph.map((p) => ({ id: p.id, src: src(p.key) }))} /> : <img src={photo(firstSample(s.name).id, 900)} alt={firstSample(s.name).alt} loading="lazy" style={{ objectPosition: firstSample(s.name).pos }} className="absolute inset-0 h-full w-full object-cover" />}
                     <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-navy">{s.tag}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
@@ -317,7 +341,7 @@ export default function Landing() {
             {ages.map((a, i) => (
               <Reveal key={a.name} delay={i * 70}>
                 <div className="h-full overflow-hidden rounded-2xl bg-white shadow-sm">
-                  <div className={`${a.c} h-1.5`} />
+                  <div className="relative h-40 overflow-hidden"><img src={photo(SAMPLES[a.img].id, 700)} alt={SAMPLES[a.img].alt} loading="lazy" style={{ objectPosition: SAMPLES[a.img].pos }} className="h-full w-full object-cover transition duration-500 hover:scale-105" /><div className={`${a.c} absolute inset-x-0 bottom-0 h-1.5`} /></div>
                   <div className="p-6"><div className="font-display text-3xl font-extrabold text-ink/15">{String(i + 1).padStart(2, '0')}</div><h3 className="mt-1 text-xl font-extrabold">{a.name}</h3><p className="mt-2 text-sm text-mute">{a.text}</p></div>
                 </div>
               </Reveal>
@@ -421,11 +445,18 @@ export default function Landing() {
               ))}
             </div>
           ) : (
-            <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-              {(filter === 'All' ? sports : sports.filter((x) => x.name === filter)).map((x) => (
-                <div key={x.name} className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line text-center text-sm text-mute"><ImageOff size={20} />{x.name}<span className="text-xs">Photos coming soon</span></div>
-              ))}
-            </div>
+            <>
+              <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+                {(filter === 'All' ? SAMPLES : SAMPLES.filter((x) => x.sport === filter)).map((p, i) => (
+                  <button key={p.id} onClick={() => setOpen('sample:' + p.id)} className={`group relative overflow-hidden rounded-xl bg-soft ${filter === 'All' && i % 7 === 0 ? 'aspect-square md:col-span-2 md:row-span-2' : 'aspect-[4/3]'}`}>
+                    <img src={photo(p.id, 900)} alt={p.alt} loading="lazy" style={{ objectPosition: p.pos }} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-8 text-left text-xs font-medium text-white">{p.sport}</span>
+                  </button>
+                ))}
+              </div>
+              {filter !== 'All' && !SAMPLES.some((x) => x.sport === filter) && <p className="mt-6 text-sm text-mute">No photos for {filter} yet.</p>}
+              <p className="mt-4 text-xs text-mute">Sample photos for design preview. The academy&rsquo;s own photos replace these once uploaded in the owner dashboard.</p>
+            </>
           )}
         </div>
       </section>
@@ -468,6 +499,7 @@ export default function Landing() {
       {/* closing CTA with full form + contact */}
       <section id="contact" className="bg-page px-4 py-16 sm:px-8 sm:py-24">
         <div className="panel-arena relative mx-auto grid max-w-7xl gap-12 overflow-hidden rounded-[2rem] p-6 text-white shadow-2xl shadow-brand/30 sm:p-14 lg:grid-cols-2">
+          <img src={photo(SAMPLES[1].id, 1600, 60)} alt="" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity" />
           <div className="pointer-events-none absolute -bottom-16 -right-24 w-[560px] opacity-20" aria-hidden><CourtArt kind="table" /></div>
           <div className="relative z-10">
             <div className="label text-gold">Contact</div>
@@ -494,6 +526,7 @@ export default function Landing() {
             <a href="#sports" className="hover:text-white">Sports</a><a href="#faq" className="hover:text-white">FAQ</a><Link to="/privacy" className="hover:text-white">Privacy</Link><Link to="/login" className="hover:text-white">Sign in</Link>
           </nav>
         </div>
+        <p className="mx-auto max-w-7xl px-4 pb-8 text-xs text-white/45 sm:px-8">Sample photos from Unsplash by {CREDITS.join(', ')}, shown until the academy&rsquo;s own photos are uploaded.</p>
       </footer>
 
       {/* floating assistant (right) and WhatsApp (left) */}
@@ -503,7 +536,7 @@ export default function Landing() {
       {open && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/85 p-4" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
           <button className="absolute right-4 top-4 rounded-md bg-white p-2" aria-label="Close"><X size={20} /></button>
-          <img src={src(open)} alt="" className="max-h-[88vh] max-w-full rounded-lg" onClick={(e) => e.stopPropagation()} />
+          <img src={open.startsWith('sample:') ? photo(open.slice(7), 1800, 80) : src(open)} alt="" className="max-h-[88vh] max-w-full rounded-lg" onClick={(e) => e.stopPropagation()} />
         </div>
       )}
     </div>

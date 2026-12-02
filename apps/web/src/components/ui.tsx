@@ -2,20 +2,30 @@ import { ReactNode, useEffect, useState, FormEvent } from 'react'
 import { X } from 'lucide-react'
 import { API, getToken, cx } from '../lib'
 import { CountUp } from './fx'
+import { SAMPLES, photo } from '../images'
 
 export const Card = ({ children, className }: { children: ReactNode; className?: string }) => (
   <div className={cx('rounded-xl border border-line bg-surface p-5 transition-shadow hover:shadow-[0_14px_34px_-24px_rgba(6,43,87,.45)]', className)}>{children}</div>
 )
 
-export const PageHeader = ({ title, sub, action }: { title: string; sub?: string; action?: ReactNode }) => (
-  <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-    <div>
-      <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
-      {sub && <p className="mt-1 text-sm text-mute">{sub}</p>}
+/** Each page gets a sport photo banner. The photo is picked from the title so a page always looks the same. */
+export const PageHeader = ({ title, sub, action, big }: { title: string; sub?: string; action?: ReactNode; big?: boolean }) => {
+  const h = Array.from(title).reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
+  const ph = SAMPLES[h % SAMPLES.length]
+  return (
+    <div className={cx('relative mb-6 overflow-hidden rounded-2xl bg-ink text-white', big ? 'min-h-48 sm:min-h-56' : 'min-h-32')}>
+      <img src={photo(ph.id, 1400, 60)} alt="" aria-hidden loading="lazy" style={{ objectPosition: ph.pos ?? 'center 35%' }} className="absolute inset-0 h-full w-full object-cover opacity-60" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/20" />
+      <div className="relative flex h-full flex-wrap items-end justify-between gap-3 p-5 sm:p-7" style={{ minHeight: 'inherit' }}>
+        <div>
+          <h1 className={cx('font-extrabold', big ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl')}>{title}</h1>
+          {sub && <p className="mt-1 text-sm text-white/75">{sub}</p>}
+        </div>
+        {action}
+      </div>
     </div>
-    {action}
-  </div>
-)
+  )
+}
 
 /** Numbers count up; text such as "Rs 12,000" keeps its symbols and animates the digits. */
 function animate(v: ReactNode): ReactNode {

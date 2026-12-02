@@ -21,7 +21,7 @@ export default function Overview() {
   const net = d.thisMonth.income - d.thisMonth.expense
   return (
     <>
-      <PageHeader title="Academy overview" sub={`Status as of ${fdate(d.today)}`} />
+      <PageHeader big title="Academy overview" sub={`Status as of ${fdate(d.today)}`} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Active students" value={d.counts.students} hint={`${d.counts.staff} coaches and staff`} />
         <Stat label="Income this month" value={inr(d.thisMonth.income)} tone="good" hint={`Expenses ${inr(d.thisMonth.expense)}`} />
