@@ -374,3 +374,110 @@ main .text-brand, .bg-white .text-brand, .bg-surface .text-brand { color: #2448e
 main a.text-brand:hover, .bg-white button.text-brand:hover { color: #1a36b8; }
 .btt { background: var(--color-brand); color: #0a0a0a; }
 .btt:hover { background: #d8ff4d; }
+
+/* ==========================================================================
+   Signed-in app on phones (below 1024px): top bar, bottom tabs, More sheet,
+   table rows as cards, bottom-sheet forms and app-style motion.
+   ========================================================================== */
+.app-mtop, .app-tabs, .app-sheet, .app-sheet-bg { display: none; }
+@media (max-width: 1023px) {
+  .app-root { -webkit-tap-highlight-color: transparent; }
+  .app-main { padding-bottom: calc(7rem + env(safe-area-inset-bottom)) !important; padding-top: 1rem !important; }
+
+  /* top bar: logo, title that appears once the page heading scrolls away, bell and avatar */
+  .app-mtop { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    height: calc(3.6rem + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 1rem 0; background: rgba(244,244,241,.82);
+    backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); border-bottom: 1px solid transparent; transition: border-color .3s ease, background-color .3s ease; }
+  .app-mtop.is-scrolled { border-color: var(--color-line); background: rgba(255,255,255,.88); }
+  .app-mtop-logo img { border-radius: .45rem; background: #fff; padding: .15rem .25rem; box-shadow: 0 0 0 1px var(--color-line); }
+  .app-mtop-title { position: absolute; left: 50%; max-width: 50vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display);
+    font-weight: 800; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .01em; transform: translate3d(-50%, 8px, 0); opacity: 0;
+    transition: opacity .3s ease, transform .4s cubic-bezier(.2,.85,.25,1); pointer-events: none; }
+  .app-mtop.is-scrolled .app-mtop-title { opacity: 1; transform: translate3d(-50%, 0, 0); }
+  .app-mtop-me { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; background: #0a0a0a; color: var(--color-brand);
+    font-family: var(--font-display); font-weight: 800; transition: transform .2s ease; }
+  .app-mtop-me:active { transform: scale(.92); }
+
+  /* bottom tab bar with a sliding highlight */
+  .app-tabs { position: fixed; left: .6rem; right: .6rem; bottom: calc(.6rem + env(safe-area-inset-bottom)); z-index: 45; display: grid; grid-template-columns: repeat(var(--n), 1fr);
+    height: 4.1rem; padding: .3rem; border-radius: 1.5rem; background: rgba(10,10,10,.92); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow: 0 18px 40px -14px rgba(10,10,10,.55), inset 0 0 0 1px rgba(255,255,255,.06); }
+  .app-tabs-pill { position: absolute; top: .3rem; bottom: .3rem; left: .3rem; width: calc((100% - .6rem) / var(--n)); border-radius: 1.2rem; background: var(--color-brand);
+    transform: translate3d(calc(var(--i) * 100%), 0, 0); transition: transform .5s cubic-bezier(.3,1.3,.5,1); }
+  .app-tab { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .18rem; border-radius: 1.2rem;
+    font-size: .64rem; font-weight: 600; color: rgba(255,255,255,.55); transition: color .3s ease; }
+  .app-tab span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-inline: .2rem; }
+  .app-tab.on { color: #0a0a0a; }
+  .app-tab.on svg { animation: app-tab-pop .45s cubic-bezier(.3,1.6,.5,1); }
+  .app-tab:active svg { transform: scale(.88); }
+  @keyframes app-tab-pop { 0% { transform: scale(.7) translateY(3px); } 100% { transform: none; } }
+  .app-tab-dot { position: absolute; top: -2px; right: -4px; width: 8px; height: 8px; border-radius: 999px; background: var(--color-brand); box-shadow: 0 0 0 2px #0a0a0a; }
+  .app-tab.on .app-tab-dot { background: var(--color-cobalt); }
+
+  /* More sheet */
+  .app-sheet-bg { position: fixed; inset: 0; z-index: 55; display: block; background: rgba(10,10,10,.45); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+  .app-sheet-bg.on { opacity: 1; pointer-events: auto; }
+  .app-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 56; display: block; max-height: 86vh; overflow-y: auto; padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    border-radius: 1.75rem 1.75rem 0 0; background: #fff; box-shadow: 0 -20px 60px -20px rgba(10,10,10,.4); transform: translate3d(0, 105%, 0);
+    transition: transform .55s cubic-bezier(.2,1.1,.3,1); }
+  .app-sheet.on { transform: none; }
+  .app-sheet-grab { display: grid; place-items: center; height: 1.9rem; cursor: grab; touch-action: none; }
+  .app-sheet-grab span { width: 2.6rem; height: 5px; border-radius: 999px; background: var(--color-line); }
+  .app-sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
+  .app-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; min-height: 5.6rem; padding: .7rem .4rem; border-radius: 1.1rem;
+    background: var(--color-page); text-align: center; font-size: .78rem; font-weight: 600; line-height: 1.2; color: var(--color-ink);
+    opacity: 0; transform: translate3d(0, 14px, 0) scale(.96); transition: opacity .35s ease, transform .45s cubic-bezier(.2,1.2,.3,1), background-color .2s ease; }
+  .app-sheet.on .app-tile { opacity: 1; transform: none; }
+  .app-tile:active { transform: scale(.95); }
+  .app-tile.on { background: #0a0a0a; color: #fff; }
+  .app-tile.on svg { color: var(--color-brand); }
+  .app-tile-badge { position: absolute; top: -.45rem; right: -.8rem; min-width: 1.15rem; height: 1.15rem; padding: 0 .3rem; border-radius: 999px; background: var(--color-cobalt);
+    color: #fff; font-size: .62rem; line-height: 1.15rem; }
+  .app-sheet-act { display: flex; align-items: center; justify-content: center; gap: .4rem; height: 2.9rem; border-radius: .9rem; border: 1px solid var(--color-line);
+    font-size: .8rem; font-weight: 600; transition: background-color .2s ease; }
+  .app-sheet-act:active { background: var(--color-soft); }
+  html.app-sheet-open { overflow: hidden; }
+
+  /* page change: slide in from the right like an app screen */
+  .page-in { animation: app-page-in .42s cubic-bezier(.2,.85,.25,1) both; }
+  @keyframes app-page-in { from { opacity: 0; transform: translate3d(22px, 0, 0); } to { opacity: 1; transform: none; } }
+
+  /* page headings sized for phones */
+  main .app-title { font-size: clamp(2.2rem, 10vw, 2.9rem) !important; }
+  main .app-hero { border-radius: 1.5rem; padding: 1.4rem; }
+
+  /* stat tiles two per row */
+  main .grid.sm\:grid-cols-2.lg\:grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  main .grid.sm\:grid-cols-2.lg\:grid-cols-4 .card-fx { padding: 1rem; }
+  main .grid.sm\:grid-cols-2.lg\:grid-cols-4 .app-num { font-size: 1.9rem; }
+
+  /* cards: softer corners, press feedback */
+  main .card-fx { border-radius: 1.25rem; }
+}
+
+/* table rows as cards (phones) */
+.app-rows { display: grid; gap: .6rem; }
+.app-row { padding: .95rem 1rem; border-radius: 1.1rem; border: 1px solid var(--color-line); background: #fff; transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease; }
+.app-row.tap { cursor: pointer; }
+.app-row.tap:active { transform: scale(.985); border-color: rgba(45,91,255,.35); box-shadow: 0 6px 18px -10px rgba(10,10,10,.3); }
+.app-row-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem .8rem; margin-top: .75rem; padding-top: .7rem; border-top: 1px dashed var(--color-line); }
+.app-row-meta dt { font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--color-mute); }
+.app-row-meta dd { margin-top: .12rem; font-size: .88rem; overflow-wrap: anywhere; }
+/* inside a card the table is already framed, so rows sit flush */
+.card-fx .app-rows { margin-inline: -.25rem; }
+
+/* forms open as bottom sheets with a grab handle on phones */
+.app-modal-grab { display: block; width: 2.6rem; height: 5px; margin: 0 auto .9rem; border-radius: 999px; background: var(--color-line); }
+@media (max-width: 639px) {
+  .app-modal.modal-in { animation: app-sheet-up .5s cubic-bezier(.2,1.1,.3,1) both; }
+  @keyframes app-sheet-up { from { transform: translate3d(0, 100%, 0); } to { transform: none; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-tabs-pill, .app-sheet, .app-tile, .app-mtop-title { transition: none; }
+  .page-in, .app-tab.on svg, .app-modal.modal-in { animation: none; }
+}
+
+/* Page slide-in must not leave a transform behind: a transformed <main> would make fixed
+   pop-ups (forms, sheets, the photo viewer) position against the page instead of the screen. */
+.page-in { animation-fill-mode: backwards !important; }

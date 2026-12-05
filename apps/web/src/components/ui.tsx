@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useState, FormEvent } from 'react'
-import { X, UserRound } from 'lucide-react'
+import { X, UserRound, ChevronRight } from 'lucide-react'
 import { API, getToken, cx } from '../lib'
 import { CountUp } from './fx'
 
@@ -83,8 +83,47 @@ export const Loading = () => (
 export const ErrorMsg = ({ text }: { text: string }) => <div key={text} className="shake rounded-xl border border-danger/25 bg-danger/[.06] px-4 py-3 text-sm text-danger" role="alert">{text}</div>
 
 export type Col<T> = { head: string; cell: (r: T) => ReactNode; className?: string }
+/** True on phone-width screens, where tables turn into tappable cards. */
+function useNarrow() {
+  const q = '(max-width: 639px)'
+  const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(q)
+    const on = () => setM(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  return m
+}
+
 export function Table<T>({ cols, rows, onRow, empty = 'Nothing here yet' }: { cols: Col<T>[]; rows: T[]; onRow?: (r: T) => void; empty?: string }) {
+  const narrow = useNarrow()
   if (!rows.length) return <Empty text={empty} />
+  if (narrow) {
+    // phones: each row becomes a card, first column as the title, the rest as label and value
+    const [head, ...others] = cols
+    const meta = others.filter((c) => c.head)
+    const acts = others.filter((c) => !c.head)
+    return (
+      <div className="app-rows stagger">
+        {rows.map((r, i) => (
+          <div key={i} onClick={onRow ? () => onRow(r) : undefined} className={cx('app-row', onRow && 'tap')} role={onRow ? 'button' : undefined} tabIndex={onRow ? 0 : undefined}
+            onKeyDown={onRow ? (e) => { if (e.key === 'Enter') onRow(r) } : undefined}>
+            <div className="flex items-start gap-2">
+              <div className="min-w-0 flex-1 text-[15px]">{head.cell(r)}</div>
+              {acts.map((c, k) => <div key={k} className="-mr-1 -mt-1">{c.cell(r)}</div>)}
+              {onRow && <ChevronRight size={18} className="mt-1 shrink-0 text-mute" />}
+            </div>
+            {meta.length > 0 && (
+              <dl className="app-row-meta">
+                {meta.map((c) => <div key={c.head}><dt>{c.head}</dt><dd>{c.cell(r)}</dd></div>)}
+              </dl>
+            )}
+          </div>
+        ))}
+      </div>
+    )
+  }
   return (
     <div className="-mx-1 overflow-x-auto px-1">
       <table className="w-full text-left text-sm">
@@ -123,7 +162,8 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
   return (
     <div className="fade-in fixed inset-0 z-50 flex items-end justify-center bg-ink/60 p-0 sm:items-center sm:p-4" onMouseDown={onClose}>
       <div role="dialog" aria-modal="true" aria-label={title} onMouseDown={(e) => e.stopPropagation()}
-        className="modal-in max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-surface p-6 shadow-2xl sm:max-w-xl sm:rounded-3xl sm:p-7">
+        className="modal-in app-modal max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-surface p-6 pt-3 shadow-2xl sm:max-w-xl sm:rounded-3xl sm:p-7">
+        <span className="app-modal-grab sm:hidden" aria-hidden />
         <div className="mb-5 flex items-center justify-between gap-4">
           <h2 className="app-title text-[1.9rem]">{title}</h2>
           <button onClick={onClose} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full border border-line text-mute hover:border-ink/30 hover:text-ink"><X size={18} /></button>

@@ -24,6 +24,7 @@ import FaceAttendance from './pages/FaceAttendance'
 import ChatWidget from './components/ChatWidget'
 import { Toaster } from './components/fx'
 import NotifBell from './components/Bell'
+import { PhoneChrome } from './components/phoneShell'
 
 type Item = { to: string; label: string; icon: any; group: string; show: (me: any) => boolean }
 const NAV: Item[] = [
@@ -119,17 +120,9 @@ function Shell() {
             </div>
           </div>
         </header>
-        {/* phone top bar */}
-        <header className="app-side sticky top-0 z-40 lg:hidden">
-          <div className="flex h-16 items-center justify-between px-4">
-            {brand}
-            <div className="flex items-center gap-1"><NotifBell /><button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="grid h-10 w-10 place-items-center rounded-full border border-cream/15 text-cream">{open ? <X size={18} /> : <Menu size={18} />}</button></div>
-          </div>
-        </header>
-        <div className={`app-side fixed inset-x-0 bottom-0 top-16 z-30 overflow-y-auto px-4 pb-6 pt-2 transition-all duration-300 ease-out lg:hidden ${open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-3 opacity-0'}`} aria-hidden={!open}>
-          {nav}<div className="mt-6">{userBox}</div>
-        </div>
-        <main key={loc.pathname} className="page-in mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-8"><Outlet /></main>
+        {/* phone: top bar, bottom tabs and the More sheet */}
+        <PhoneChrome items={items} home={home} me={me} count={count} logout={logout} />
+        <main key={loc.pathname} className="page-in app-main mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-8"><Outlet /></main>
       </div>
     </div>
   )
