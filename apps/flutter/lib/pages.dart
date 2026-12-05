@@ -21,19 +21,19 @@ class OverviewPage extends StatelessWidget {
           num nv(dynamic x) => x is num ? x : num.tryParse('$x') ?? 0;
           var n = 1;
           Widget tile(String t, num v, IconData i, Color col, {bool money = false}) => Expanded(child: Reveal(index: n++, child: Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Icon(i, color: col), const SizedBox(height: 8), CountUp(v, format: money ? inr : (x) => x.round().toString(), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)), Text(t, style: const TextStyle(color: Colors.black54, fontSize: 12))])))));
+                Icon(i, color: col), const SizedBox(height: 8), CountUp(v, format: money ? inr : (x) => x.round().toString(), style: headline(30)), Text(t, style: const TextStyle(color: Colors.black54, fontSize: 12))])))));
           return RefreshIndicator(onRefresh: () async => reload(), child: ListView(padding: const EdgeInsets.all(16), children: [
             Reveal(child: Container(
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(22), gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF0A0F24), Color(0xFF2540F2)])),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(22), gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF121212), Color(0xFF1E2A78), Color(0xFFFF5B2E)], stops: [0, .62, 1])),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('Income this month', style: TextStyle(color: Colors.white70, fontSize: 13)),
                 const SizedBox(height: 6),
-                CountUp(nv(m['income']), format: inr, style: const TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.w800, letterSpacing: -.5)),
+                CountUp(nv(m['income']), format: inr, style: headline(52, color: cream)),
                 const SizedBox(height: 14),
                 Row(children: [
                   Expanded(child: Text('Expenses ${inr(nv(m['expense']))}', style: const TextStyle(color: Colors.white70, fontSize: 13))),
-                  Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFFD9F24C), shape: BoxShape.circle)),
+                  Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFFFFD84D), shape: BoxShape.circle)),
                   const SizedBox(width: 6),
                   Text('${nv(k['students']).round()} active students', style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
                 ]),
@@ -160,7 +160,7 @@ class MorePage extends StatelessWidget {
   const MorePage({super.key, required this.onSignOut});
   @override
   Widget build(BuildContext context) {
-    Widget item(IconData i, String t, String sub, Widget page) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Card(child: ListTile(leading: Icon(i, color: flame), title: Text(t, style: const TextStyle(fontWeight: FontWeight.w600)), subtitle: Text(sub), trailing: const Icon(Icons.chevron_right),
+    Widget item(IconData i, String t, String sub, Widget page) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Card(child: ListTile(leading: Icon(i, color: royal), title: Text(t, style: const TextStyle(fontWeight: FontWeight.w600)), subtitle: Text(sub), trailing: const Icon(Icons.chevron_right),
         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => page)))));
     return ListView(padding: const EdgeInsets.all(16), children: [
       item(Icons.how_to_reg_outlined, 'Approvals', 'New students and coaches waiting', const ApprovalsPage()),
@@ -264,7 +264,7 @@ class _EnquiriesPageState extends State<EnquiriesPage> {
                 return Reveal(index: i, child: Dismissible(
                   key: ValueKey('enq-${e['id']}-$st'),
                   background: swipeBg(leaf, Icons.phone_in_talk, 'Contacted', Alignment.centerLeft),
-                  secondaryBackground: swipeBg(const Color(0xFF5B6480), Icons.check, 'Close', Alignment.centerRight),
+                  secondaryBackground: swipeBg(const Color(0xFF6F675C), Icons.check, 'Close', Alignment.centerRight),
                   confirmDismiss: (dir) async {
                     final to = dir == DismissDirection.startToEnd ? 'contacted' : 'closed';
                     HapticFeedback.mediumImpact();

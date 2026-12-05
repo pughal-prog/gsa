@@ -76,10 +76,10 @@ class _AssistantPageState extends State<AssistantPage> {
           decoration: BoxDecoration(
             color: m.me ? ink : Colors.white,
             borderRadius: BorderRadius.circular(14),
-            border: m.me ? null : Border.all(color: const Color(0xFFD9DDEA)),
+            border: m.me ? null : Border.all(color: const Color(0xFFE2D9CB)),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SelectableText(m.text, style: TextStyle(color: m.me ? Colors.white : ink, fontWeight: m.items.isNotEmpty ? FontWeight.w700 : FontWeight.w400, height: 1.35)),
+            SelectableText(m.text, style: TextStyle(color: m.me ? cream : ink, fontWeight: m.items.isNotEmpty ? FontWeight.w700 : FontWeight.w400, height: 1.35)),
             for (final i in m.items) Padding(padding: const EdgeInsets.only(top: 5), child: SelectableText('• $i', style: const TextStyle(color: Colors.black87, fontSize: 13.5, height: 1.3))),
           ]),
         ),
@@ -94,18 +94,18 @@ class _AssistantPageState extends State<AssistantPage> {
           child: ListView(controller: scroll, padding: const EdgeInsets.fromLTRB(16, 14, 16, 8), children: [
             for (final m in msgs) _bubble(m),
             if (busy) const Align(alignment: Alignment.centerLeft, child: _TypingDots()),
-            if (!busy && chips.isNotEmpty) Wrap(spacing: 8, runSpacing: 8, children: [for (final c in chips) ActionChip(label: Text(c), onPressed: () => send(c), backgroundColor: Colors.white, side: const BorderSide(color: Color(0xFFD9DDEA)))]),
+            if (!busy && chips.isNotEmpty) Wrap(spacing: 8, runSpacing: 8, children: [for (final c in chips) ActionChip(label: Text(c), onPressed: () => send(c), backgroundColor: Colors.white, side: const BorderSide(color: Color(0xFFE2D9CB)))]),
           ]),
         ),
         SafeArea(
           top: false,
           child: Container(
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-            decoration: const BoxDecoration(color: Colors.white, border: Border(top: BorderSide(color: Color(0xFFD9DDEA)))),
+            decoration: const BoxDecoration(color: Colors.white, border: Border(top: BorderSide(color: Color(0xFFE2D9CB)))),
             child: Row(children: [
               Expanded(child: TextField(controller: ctl, textInputAction: TextInputAction.send, onSubmitted: send, maxLength: 300, decoration: const InputDecoration(hintText: 'Ask about your academy...', counterText: '', isDense: true))),
               const SizedBox(width: 8),
-              IconButton.filled(onPressed: busy ? null : () => send(ctl.text), style: IconButton.styleFrom(backgroundColor: flame, foregroundColor: Colors.white, minimumSize: const Size(48, 48)), icon: const Icon(Icons.send)),
+              IconButton.filled(onPressed: busy ? null : () => send(ctl.text), style: IconButton.styleFrom(backgroundColor: royal, foregroundColor: ink, minimumSize: const Size(48, 48)), icon: const Icon(Icons.send)),
             ]),
           ),
         ),
@@ -127,7 +127,7 @@ class _TypingDotsState extends State<_TypingDots> with SingleTickerProviderState
   Widget build(BuildContext context) => Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFD9DDEA))),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFE2D9CB))),
         child: AnimatedBuilder(
           animation: c,
           builder: (context, _) {

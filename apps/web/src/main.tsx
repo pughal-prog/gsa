@@ -7,6 +7,8 @@ import { AuthProvider } from './lib'
 
 import { initRipple } from './components/fx'
 initRipple()
+import { initImageRetry } from './imgRetry'
+initImageRetry()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

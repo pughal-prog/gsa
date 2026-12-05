@@ -1,6 +1,6 @@
 import { useState, lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { LayoutDashboard, Users, UserCog, Wallet, Receipt, Boxes, CalendarCheck, Bell, LifeBuoy, LogOut, Menu, X, IdCard, UserCheck, KeyRound, Images, Inbox, ScanFace } from 'lucide-react'
+import { LayoutDashboard, Users, UserCog, Wallet, Receipt, Boxes, CalendarCheck, Bell, LifeBuoy, LogOut, Menu, X, IdCard, UserCheck, KeyRound, Images, Inbox, ScanFace, Globe } from 'lucide-react'
 import { useAuth, useApi, can, cx, Role } from './lib'
 import { Logo, Loading } from './components/ui'
 import Landing from './pages/Landing'
@@ -25,74 +25,111 @@ import ChatWidget from './components/ChatWidget'
 import { Toaster } from './components/fx'
 import NotifBell from './components/Bell'
 
-type Item = { to: string; label: string; icon: any; show: (me: any) => boolean }
+type Item = { to: string; label: string; icon: any; group: string; show: (me: any) => boolean }
 const NAV: Item[] = [
-  { to: '/app', label: 'Overview', icon: LayoutDashboard, show: (m) => m.role === 'owner' },
-  { to: '/app/me', label: 'My dashboard', icon: LayoutDashboard, show: (m) => m.role === 'staff' },
-  { to: '/app/passport', label: 'My passport', icon: IdCard, show: (m) => m.role === 'student' },
-  { to: '/app/students', label: 'Students', icon: Users, show: (m) => can(m, 'students.view') },
-  { to: '/app/approvals', label: 'Approvals', icon: UserCheck, show: (m) => m.role === 'owner' },
-  { to: '/app/enquiries', label: 'Enquiries', icon: Inbox, show: (m) => m.role === 'owner' },
-  { to: '/app/face', label: 'Face attendance', icon: ScanFace, show: (m) => can(m, 'face.manage') },
-  { to: '/app/website', label: 'Gallery', icon: Images, show: (m) => m.role === 'owner' },
-  { to: '/app/staff', label: 'Staff', icon: UserCog, show: (m) => m.role === 'owner' },
-  { to: '/app/fees', label: 'Fees', icon: Receipt, show: (m) => m.role === 'student' || can(m, 'fees.view') },
-  { to: '/app/finance', label: 'Finance', icon: Wallet, show: (m) => m.role === 'owner' },
-  { to: '/app/stock', label: 'Equipment', icon: Boxes, show: (m) => can(m, 'equipment.view') },
-  { to: '/app/attendance', label: 'Attendance', icon: CalendarCheck, show: (m) => can(m, 'attendance.mark') },
-  { to: '/app/notifications', label: 'Notifications', icon: Bell, show: (m) => m.role !== 'staff' || can(m, 'students.viewAll') },
-  { to: '/app/help', label: 'Help & feedback', icon: LifeBuoy, show: () => true },
+  { to: '/app', label: 'Overview', icon: LayoutDashboard, group: 'Home', show: (m) => m.role === 'owner' },
+  { to: '/app/me', label: 'My dashboard', icon: LayoutDashboard, group: 'Home', show: (m) => m.role === 'staff' },
+  { to: '/app/passport', label: 'My passport', icon: IdCard, group: 'Home', show: (m) => m.role === 'student' },
+  { to: '/app/students', label: 'Students', icon: Users, group: 'People', show: (m) => can(m, 'students.view') },
+  { to: '/app/approvals', label: 'Approvals', icon: UserCheck, group: 'People', show: (m) => m.role === 'owner' },
+  { to: '/app/enquiries', label: 'Enquiries', icon: Inbox, group: 'People', show: (m) => m.role === 'owner' },
+  { to: '/app/staff', label: 'Staff', icon: UserCog, group: 'People', show: (m) => m.role === 'owner' },
+  { to: '/app/attendance', label: 'Attendance', icon: CalendarCheck, group: 'Daily', show: (m) => can(m, 'attendance.mark') },
+  { to: '/app/face', label: 'Face attendance', icon: ScanFace, group: 'Daily', show: (m) => can(m, 'face.manage') },
+  { to: '/app/notifications', label: 'Notifications', icon: Bell, group: 'Daily', show: (m) => m.role !== 'staff' || can(m, 'students.viewAll') },
+  { to: '/app/fees', label: 'Fees', icon: Receipt, group: 'Money', show: (m) => m.role === 'student' || can(m, 'fees.view') },
+  { to: '/app/finance', label: 'Finance', icon: Wallet, group: 'Money', show: (m) => m.role === 'owner' },
+  { to: '/app/stock', label: 'Equipment', icon: Boxes, group: 'Money', show: (m) => can(m, 'equipment.view') },
+  { to: '/app/website', label: 'Gallery', icon: Images, group: 'Academy', show: (m) => m.role === 'owner' },
+  { to: '/app/help', label: 'Help & feedback', icon: LifeBuoy, group: 'Academy', show: () => true },
 ]
+const GROUPS = ['Home', 'People', 'Daily', 'Money', 'Academy']
 
 function Shell() {
   const { me, loading, logout } = useAuth()
   const [open, setOpen] = useState(false)
   const loc = useLocation()
   const pending = useApi<any>(me?.role === 'owner' ? '/api/signups' : null, [loc.pathname])
-  if (loading) return <Loading />
+  if (loading) return <div className="p-8"><Loading /></div>
   if (!me) return <Navigate to="/login" state={{ from: loc.pathname }} replace />
   if (me.mustChange && loc.pathname !== '/app/password') return <Navigate to="/app/password" replace />
   const items = NAV.filter((n) => n.show(me))
   const home = me.role === 'owner' ? '/app' : me.role === 'staff' ? '/app/me' : '/app/passport'
   const count = pending.data?.signups?.length ?? 0
+  const current = [...items].sort((x, y) => y.to.length - x.to.length).find((n) => loc.pathname === n.to || loc.pathname.startsWith(n.to + '/'))
+  const hour = new Date().getHours()
+  const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
+
   const nav = (
-    <nav className="flex flex-col gap-1" aria-label="Main">
-      {items.map((n) => (
-        <NavLink key={n.to} to={n.to} end={n.to === '/app'} onClick={() => setOpen(false)}
-          className={({ isActive }) => cx('group flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition', isActive ? 'bg-brand text-white shadow-lg shadow-brand/30' : 'text-slate-400 hover:bg-white/5 hover:text-white')}>
-          <n.icon size={18} className="transition-transform duration-200 group-hover:translate-x-0.5" /> <span className="flex-1">{n.label}</span>
-          {n.to === '/app/approvals' && count > 0 && <span className="rounded-full bg-flame px-2 py-0.5 text-xs font-semibold text-white">{count}</span>}
-        </NavLink>
-      ))}
+    <nav className="nav-stagger flex flex-col gap-5" aria-label="Main">
+      {GROUPS.map((g) => {
+        const list = items.filter((n) => n.group === g)
+        if (!list.length) return null
+        return (
+          <div key={g}>
+            <div className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[.16em] text-cream/30">{g}</div>
+            <div className="flex flex-col gap-0.5">
+              {list.map((n) => (
+                <NavLink key={n.to} to={n.to} end={n.to === '/app'} onClick={() => setOpen(false)}
+                  className={({ isActive }) => cx('app-nav group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition', isActive ? 'is-active bg-cream/[.08] text-cream' : 'text-cream/55 hover:bg-cream/[.04] hover:text-cream')}>
+                  <n.icon size={18} strokeWidth={1.9} /> <span className="flex-1">{n.label}</span>
+                  {n.to === '/app/approvals' && count > 0 && <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold text-ink">{count}</span>}
+                </NavLink>
+              ))}
+            </div>
+          </div>
+        )
+      })}
     </nav>
   )
   const userBox = (
-    <div className="border-t border-white/10 pt-4">
-      <div className="flex items-center gap-3 px-2 pb-3">
-        <div className="grid h-9 w-9 place-items-center rounded-md bg-gold text-sm font-bold text-ink">{me.name.slice(0, 1)}</div>
-        <div className="min-w-0"><div className="truncate text-sm font-semibold text-white">{me.name}</div><div className="text-xs capitalize text-slate-400">{me.role}</div></div>
+    <div className="rounded-2xl border border-cream/10 bg-cream/[.03] p-2">
+      <div className="flex items-center gap-3 px-2 py-2">
+        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold font-display text-sm font-extrabold text-ink">{me.name.slice(0, 1)}</div>
+        <div className="min-w-0"><div className="truncate text-sm font-semibold text-cream">{me.name}</div><div className="text-xs capitalize text-cream/45">{me.role}</div></div>
       </div>
-      <NavLink to="/app/password" onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-white"><KeyRound size={18} /> Password</NavLink>
-      <button onClick={logout} className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-white"><LogOut size={18} /> Sign out</button>
+      <div className="mt-1 grid grid-cols-2 gap-1">
+        <NavLink to="/app/password" onClick={() => setOpen(false)} className="flex items-center justify-center gap-2 rounded-xl px-2 py-2 text-xs font-semibold text-cream/60 hover:bg-cream/[.06] hover:text-cream"><KeyRound size={14} /> Password</NavLink>
+        <button onClick={logout} className="flex items-center justify-center gap-2 rounded-xl px-2 py-2 text-xs font-semibold text-cream/60 hover:bg-cream/[.06] hover:text-cream"><LogOut size={14} /> Sign out</button>
+      </div>
     </div>
   )
+  const brand = (
+    <NavLink to={home} className="flex items-center gap-3" onClick={() => setOpen(false)}>
+      <span className="rounded-lg bg-white px-1.5 py-1"><Logo small className="!h-8" /></span>
+      <span className="font-display text-[15px] font-bold leading-tight text-cream">Global Sports<br /><span className="text-cream/45">Academy</span></span>
+    </NavLink>
+  )
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
-      <aside className="sticky top-0 hidden h-screen flex-col overflow-y-auto bg-ink p-4 lg:flex">
-        <NavLink to={home} className="mb-5 block rounded-lg bg-white p-2"><Logo small className="mx-auto !h-20" /></NavLink>
+    <div className="app-root min-h-screen lg:grid lg:grid-cols-[264px_1fr]">
+      <aside className="app-side sticky top-0 hidden h-screen flex-col overflow-y-auto px-4 pb-4 pt-5 lg:flex">
+        <div className="mb-7 px-2">{brand}</div>
         {nav}
-        <div className="mt-auto"><div className="mb-2 flex justify-end"><NotifBell /></div>{userBox}</div>
+        <div className="mt-auto pt-6">{userBox}</div>
       </aside>
       <div className="min-w-0">
-        <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur lg:hidden">
-          <div className="stripe h-1" />
-          <div className="flex items-center justify-between px-4 py-2">
-            <NavLink to={home}><Logo small className="!h-14" /></NavLink>
-            <div className="flex items-center gap-1"><NotifBell /><button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="rounded-lg p-2 hover:bg-soft">{open ? <X /> : <Menu />}</button></div>
+        {/* desktop top bar */}
+        <header className="app-top sticky top-0 z-30 hidden lg:block">
+          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-8">
+            <div className="text-sm text-mute"><span className="font-semibold text-ink">{current?.label ?? 'Dashboard'}</span><span className="mx-2 text-line">/</span>{greet}, {me.name.split(' ')[0]}</div>
+            <div className="flex items-center gap-2">
+              <NavLink to="/" className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-mute hover:text-ink"><Globe size={16} /> Website</NavLink>
+              <NotifBell className="!rounded-full !text-ink/60 hover:!bg-soft hover:!text-ink" />
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-sm font-extrabold text-brand">{me.name.slice(0, 1)}</span>
+            </div>
           </div>
         </header>
-        <div className={`fixed inset-x-0 top-[76px] z-30 max-h-[80vh] overflow-y-auto border-b border-line bg-surface p-4 shadow-xl transition-all duration-300 ease-out lg:hidden ${open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-3 opacity-0'}`} aria-hidden={!open}>{nav}<div className="mt-3">{userBox}</div></div>
-        <main key={loc.pathname} className="page-in mx-auto max-w-7xl p-4 sm:p-8"><Outlet /></main>
+        {/* phone top bar */}
+        <header className="app-side sticky top-0 z-40 lg:hidden">
+          <div className="flex h-16 items-center justify-between px-4">
+            {brand}
+            <div className="flex items-center gap-1"><NotifBell /><button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="grid h-10 w-10 place-items-center rounded-full border border-cream/15 text-cream">{open ? <X size={18} /> : <Menu size={18} />}</button></div>
+          </div>
+        </header>
+        <div className={`app-side fixed inset-x-0 bottom-0 top-16 z-30 overflow-y-auto px-4 pb-6 pt-2 transition-all duration-300 ease-out lg:hidden ${open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-3 opacity-0'}`} aria-hidden={!open}>
+          {nav}<div className="mt-6">{userBox}</div>
+        </div>
+        <main key={loc.pathname} className="page-in mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-8"><Outlet /></main>
       </div>
     </div>
   )

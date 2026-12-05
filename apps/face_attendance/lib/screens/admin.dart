@@ -298,7 +298,7 @@ class _EnrolCaptureState extends State<EnrolCapture> {
               ])))
             : Icon(err != null ? Icons.error_outline : Icons.face, size: 72, color: err != null ? C.bad : C.brand))),
         const SizedBox(height: 12),
-        if (err == null) Text('$pct% enrolled', style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: C.ink)),
+        if (err == null) Text('$pct% ENROLLED', style: headline(40)),
         if (err == null) Text('$count of $needed photos captured${lastMs != null ? '  ·  check ${lastMs}ms' : ''}', style: const TextStyle(fontSize: 14, color: Colors.black54)),
         const SizedBox(height: 8),
         if (err == null) LinearProgressIndicator(value: needed == 0 ? 0 : count / needed, minHeight: 10),

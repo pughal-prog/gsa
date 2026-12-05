@@ -195,7 +195,7 @@ function StudentView({ d, reload }: { d: any; reload: () => void }) {
           <div className="mb-3 flex items-center justify-between"><h2 className="font-semibold">Academic journey</h2>
             {edit && <Btn variant="ghost" onClick={() => setModal('acad')}><Plus size={14} /> Add result</Btn>}</div>
           <Table rows={d.academic} empty="No academic records" cols={[{ head: 'Year', cell: (r: any) => r.year }, { head: 'Term', cell: (r: any) => r.term },
-            { head: 'Score', cell: (r: any) => <div className="flex items-center gap-3"><div className="h-2 w-32 overflow-hidden rounded-full bg-softer"><div className="h-full bg-sky" style={{ width: `${r.percentage}%` }} /></div>{r.percentage}%</div> }, { head: 'Notes', cell: (r: any) => r.notes || '-' }]} />
+            { head: 'Score', cell: (r: any) => <div className="flex items-center gap-3"><div className="h-2 w-32 overflow-hidden rounded-full bg-softer"><div className="bar-grow h-full bg-sky" style={{ width: `${r.percentage}%` }} /></div>{r.percentage}%</div> }, { head: 'Notes', cell: (r: any) => r.notes || '-' }]} />
         </Card>
       )}
 
@@ -318,7 +318,7 @@ function Photos({ d, reload, canUpload }: { d: any; reload: () => void; canUploa
           <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Photo type" className="rounded-md border border-line bg-soft px-3 py-2 text-sm">
             {groups.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
-          <label className={cx('inline-flex cursor-pointer items-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white', busy && 'opacity-50')}>
+          <label className={cx('inline-flex cursor-pointer items-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-semibold text-ink', busy && 'opacity-50')}>
             <Upload size={16} /> {busy ? 'Uploading...' : 'Upload photo'}
             <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} />
           </label>

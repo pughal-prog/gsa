@@ -52,7 +52,7 @@ class _HomeState extends State<Home> {
     if (tab >= pages.length) tab = 0;
     return Scaffold(
       appBar: AppBar(
-        title: Text(pages[tab].$1, style: const TextStyle(fontWeight: FontWeight.w700)),
+        title: Text(pages[tab].$1.toUpperCase()),
         actions: [
           if (bell)
             ValueListenableBuilder<int>(
@@ -109,12 +109,12 @@ class FloatNav extends StatelessWidget {
                 curve: Curves.easeOutCubic,
                 width: i == index ? selW : otherW,
                 height: 48,
-                decoration: BoxDecoration(color: i == index ? royal : Colors.transparent, borderRadius: BorderRadius.circular(18)),
+                decoration: BoxDecoration(color: i == index ? royal : Colors.transparent, borderRadius: BorderRadius.circular(18), boxShadow: i == index ? [BoxShadow(color: royal.withOpacity(.45), blurRadius: 16, offset: const Offset(0, 4))] : null),
                 child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  AnimatedScale(scale: i == index ? 1.08 : 1, duration: const Duration(milliseconds: 320), curve: Curves.easeOutBack, child: Icon(items[i].$2, size: 22, color: i == index ? Colors.white : Colors.white60)),
+                  AnimatedScale(scale: i == index ? 1.08 : 1, duration: const Duration(milliseconds: 320), curve: Curves.easeOutBack, child: Icon(items[i].$2, size: 22, color: i == index ? ink : cream.withOpacity(.6))),
                   if (i == index) ...[
                     const SizedBox(width: 6),
-                    Flexible(child: Text(items[i].$1, maxLines: 1, overflow: TextOverflow.clip, softWrap: false, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 12.5))),
+                    Flexible(child: Text(items[i].$1, maxLines: 1, overflow: TextOverflow.clip, softWrap: false, style: const TextStyle(color: ink, fontWeight: FontWeight.w700, fontSize: 12.5))),
                   ],
                 ]),
               ),

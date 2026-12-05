@@ -198,3 +198,31 @@ export function Toaster() {
     </div>
   )
 }
+
+/** Soft light that follows the cursor across any .card-fx card. Sets two CSS variables; the look lives in index.css. */
+export function initSpotlight() {
+  if (typeof document === 'undefined') return
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' || reduced()) return
+    const el = (e.target as HTMLElement | null)?.closest<HTMLElement>('.card-fx')
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    el.style.setProperty('--my', `${e.clientY - r.top}px`)
+  }, { passive: true })
+}
+
+/** Returns the id of the page section currently in view, for highlighting the matching menu link. */
+export function useScrollSpy(ids: string[]) {
+  const [active, setActive] = useState('')
+  useEffect(() => {
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+    if (!els.length || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) })
+    }, { rootMargin: '-45% 0px -50% 0px' })
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [ids.join('|')])
+  return active
+}

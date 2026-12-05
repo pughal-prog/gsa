@@ -37,7 +37,7 @@ class _WelcomeState extends State<Welcome> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(fit: StackFit.expand, children: [
-        Container(color: const Color(0xFF0A0F24)),
+        Container(color: ink),
         if (photos.isNotEmpty)
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 1200),
@@ -50,7 +50,7 @@ class _WelcomeState extends State<Welcome> {
           tween: Tween(begin: 0, end: 1), duration: const Duration(seconds: 7), curve: Curves.easeInOut,
           builder: (c, v, _) => Container(decoration: BoxDecoration(gradient: LinearGradient(
             begin: Alignment(-1 + v * .6, -1), end: Alignment(1, 1),
-            colors: [const Color(0xFF2540F2).withOpacity(.55), Colors.black.withOpacity(.35), Colors.black.withOpacity(.88)],
+            colors: [const Color(0xFFFF5B2E).withOpacity(.5), const Color(0xFF1E2A78).withOpacity(.45), const Color(0xFF121212).withOpacity(.92)],
             stops: const [0, .45, 1]))),
         ),
         SafeArea(
@@ -61,15 +61,17 @@ class _WelcomeState extends State<Welcome> {
               Reveal(delay: const Duration(milliseconds: 100), child: Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: volt, borderRadius: BorderRadius.circular(20)),
                   child: const Text('Indoor sports academy · Namakkal', style: TextStyle(color: ink, fontSize: 12, fontWeight: FontWeight.w700)))),
               const SizedBox(height: 14),
-              const Reveal(delay: Duration(milliseconds: 220), child: Text('Global Sports\nAcademy', style: TextStyle(color: Colors.white, fontSize: 46, fontWeight: FontWeight.w900, height: 1.0, letterSpacing: -1.2))),
+              Reveal(delay: const Duration(milliseconds: 220), child: Text('GLOBAL SPORTS\nACADEMY', style: headline(66, color: cream, weight: FontWeight.w900))),
+              const SizedBox(height: 6),
+              Reveal(delay: const Duration(milliseconds: 300), child: Text('TRAIN. COMPETE. WIN.', style: headline(26, color: royal))),
               const SizedBox(height: 8),
-              const Reveal(delay: Duration(milliseconds: 340), child: Text('Fencing · Table tennis · Carrom · Chess · Fitness', style: TextStyle(color: Colors.white70))),
+              Reveal(delay: const Duration(milliseconds: 380), child: Text('Fencing · Table tennis · Carrom · Chess · Archery · Fitness', style: TextStyle(color: cream.withOpacity(.75)))),
               const SizedBox(height: 28),
               Reveal(delay: const Duration(milliseconds: 460), child: FilledButton(onPressed: () => _open(SignIn(onSignedIn: widget.onSignedIn)), child: const Text('Sign in'))),
               const SizedBox(height: 10),
               Reveal(delay: const Duration(milliseconds: 540), child: OutlinedButton(
                 onPressed: () => _open(const SignUp()),
-                style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white70), minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                style: OutlinedButton.styleFrom(foregroundColor: cream, side: BorderSide(color: cream.withOpacity(.55)), minimumSize: const Size.fromHeight(54), shape: const StadiumBorder()),
                 child: const Text('Create an account'),
               )),
               const SizedBox(height: 8),
@@ -143,7 +145,7 @@ class _SignInState extends State<SignIn> {
     return Scaffold(
       appBar: AppBar(title: const Text('Sign in')),
       body: ListView(padding: const EdgeInsets.all(24), children: [
-        const Reveal(child: Text('Welcome back', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800))),
+        Reveal(child: Text('WELCOME BACK', style: headline(44))),
         const SizedBox(height: 4),
         const Text('Use the ID given by the academy, or the email you signed up with.', style: TextStyle(color: Colors.black54)),
         const SizedBox(height: 24),
@@ -161,7 +163,7 @@ class _SignInState extends State<SignIn> {
           onTap: busy ? null : google,
           child: Container(
             height: 50,
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(6), border: Border.all(color: const Color(0xFFD9DDEA))),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(6), border: Border.all(color: const Color(0xFFE2D9CB))),
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: const [
               Text('G', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF4285F4))),
               SizedBox(width: 10),
@@ -218,7 +220,7 @@ class _SignUpState extends State<SignUp> {
     if (done) {
       return Scaffold(appBar: AppBar(), body: Padding(padding: const EdgeInsets.all(28), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         const Icon(Icons.check_circle, size: 64, color: leaf), const SizedBox(height: 12),
-        const Text('Registration received', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)), const SizedBox(height: 8),
+        Text('REGISTRATION RECEIVED', style: headline(34)), const SizedBox(height: 8),
         const Text('The academy owner has been notified. You can sign in once your account is approved.', textAlign: TextAlign.center),
         const SizedBox(height: 24), FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Back')),
       ])));

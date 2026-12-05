@@ -6,3 +6,10 @@ dist
 *.log
 apps/api/migrations/seed.sql
 apps/mobile/.expo
+
+# local-only, never commit
+apk/
+_to_delete/
+.motion-backup/
+*.keystore
+keystore-b64.txt

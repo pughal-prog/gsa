@@ -3,8 +3,10 @@ import { FormEvent, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { CheckCircle2, ShieldCheck, Fingerprint, IdCard } from 'lucide-react'
 import { api, useAuth, cx } from '../lib'
-import { Logo, Btn, ErrorMsg } from '../components/ui'
+import { Btn, ErrorMsg } from '../components/ui'
 import { SITE } from '../site'
+import '../landing.css'
+import { Scramble } from '../components/story'
 
 const GOOGLE_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined
 declare global { interface Window { google?: any } }
@@ -14,7 +16,7 @@ const GoogleG = () => (
 )
 
 type Tab = 'signin' | 'signup'
-const inputCls = 'w-full rounded-md border border-line bg-surface px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10'
+const inputCls = 'w-full rounded-xl border border-line bg-page px-4 py-3 text-sm text-ink outline-none transition focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10'
 
 export default function Login({ initial = 'signin' }: { initial?: Tab }) {
   const { me, login } = useAuth()
@@ -77,61 +79,63 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
     } catch (er: any) { setErr(er.message) } finally { setBusy(false) }
   }
   const googleFallback = () => setErr('Google sign-in is not switched on yet. Add VITE_GOOGLE_CLIENT_ID to the web app settings (see README).')
-  const lab = 'mb-1 block text-xs font-semibold text-slate-600'
+  const lab = 'mb-1.5 block text-xs font-semibold text-ink/70'
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <aside className="brand-panel relative hidden flex-col justify-between overflow-hidden p-10 text-white lg:flex">
-        <img src={photo(SAMPLES[0].id, 1400, 65)} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/55 to-ink/90" />
-        <Link to="/" className="relative z-10 inline-block self-start rounded-lg bg-white p-3 shadow-card"><Logo small className="!h-28" /></Link>
+    <div className="lx grid min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <aside className="relative hidden flex-col justify-between overflow-hidden p-12 lg:flex">
+        <div className="auth-glow" aria-hidden />
+        <Link to="/" className="lx-logo relative z-10 self-start"><img src="/logo.png" alt="" /><span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-cream/55">Academy</span></span></Link>
         <div className="relative z-10">
-          <h2 className="text-4xl font-extrabold leading-tight">Everything about every athlete, in one place.</h2>
-          <ul className="mt-8 space-y-4 text-white/90">
-            {[[IdCard, 'Athlete Passport with sports, medals and academics'], [Fingerprint, 'Instant parent alerts on check-in, late and absence'], [ShieldCheck, 'Secure access for owner, coaches and students']].map(([I, t]: any) => (
-              <li key={t} className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-lg bg-white/15"><I size={18} /></span>{t}</li>
+          <p className="lx-kicker"><Scramble text="The academy app" /></p>
+          <h2 className="lx-display mt-5 max-w-xl text-[clamp(3rem,5vw,5rem)]">Everything about every athlete, in one place.</h2>
+          <ul className="mt-10 space-y-3">
+            {[[IdCard, 'Athlete passport with sports, medals and academics'], [Fingerprint, 'Instant parent alerts on check-in, late and absence'], [ShieldCheck, 'Secure access for owner, coaches and students']].map(([I, t]: any) => (
+              <li key={t} className="flex items-center gap-4 text-cream/80"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cream/10 bg-cream/[.06] text-brand"><I size={18} /></span>{t}</li>
             ))}
           </ul>
         </div>
-        <p className="relative z-10 text-sm text-white/70">{SITE.phone} · {SITE.domain}</p>
+        <div className="auth-photo relative z-10">
+          <img src={photo(SAMPLES[0].id, 1200, 70)} alt={SAMPLES[0].alt} className="h-full w-full object-cover" />
+          <span className="lx-chip absolute bottom-4 left-4">{SITE.phone} · {SITE.domain}</span>
+        </div>
       </aside>
 
-      <main className="hero-light relative flex items-center justify-center overflow-hidden p-4 sm:p-10">
-        <div className="blob b1" /><div className="blob b3" />
+      <main className="relative flex items-center justify-center p-4 py-10 sm:p-10">
         <div className="relative z-10 w-full max-w-md rise">
-          <Link to="/" className="mb-6 flex justify-center lg:hidden"><Logo small className="!h-24" /></Link>
-          <div className="glass-card rounded-2xl p-6 sm:p-8">
+          <div className="mb-8 flex justify-center lg:hidden"><Link to="/" className="lx-logo"><img src="/logo.png" alt="" /><span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-white/55">Academy</span></span></Link></div>
+          <div className="rounded-3xl border border-line bg-white p-6 text-ink shadow-[0_40px_120px_-40px_rgba(45,91,255,.5)] sm:p-9">
             {done ? (
               <div className="py-6 text-center">
                 <CheckCircle2 className="mx-auto text-leaf" size={52} />
-                <h1 className="mt-4 text-2xl font-extrabold">Registration received</h1>
+                <h1 className="app-title mt-4 text-[2.2rem]">Registration received</h1>
                 <p className="mt-2 text-sm text-mute">{done} You will be able to sign in as soon as the academy approves your account. For urgent help call {SITE.phone}.</p>
                 <Btn className="mt-6" onClick={() => { setDone(''); setTab('signin') }}>Back to sign in</Btn>
               </div>
             ) : (
               <>
-                <div className="mb-6 grid grid-cols-2 rounded-md bg-soft p-1" role="tablist">
+                <div className="mb-7 grid grid-cols-2 rounded-full bg-soft p-1" role="tablist">
                   {(['signin', 'signup'] as Tab[]).map((t) => (
                     <button key={t} role="tab" aria-selected={tab === t} onClick={() => { setTab(t); setErr('') }}
-                      className={cx('rounded-lg py-2 text-sm font-semibold transition', tab === t ? 'bg-surface text-brand shadow-sm' : 'text-mute hover:text-slate-900')}>{t === 'signin' ? 'Sign in' : 'Sign up'}</button>
+                      className={cx('rounded-full py-2.5 text-sm font-semibold transition', tab === t ? 'bg-ink text-white' : 'text-mute hover:text-ink')}>{t === 'signin' ? 'Sign in' : 'Sign up'}</button>
                   ))}
                 </div>
 
                 {tab === 'signin' ? (
                   <form key="in" onSubmit={signin} className="pop-in space-y-4">
-                    <div><h1 className="text-2xl font-extrabold">Welcome back</h1><p className="mt-1 text-sm text-mute">Use the ID issued by the academy, or your email.</p></div>
+                    <div><h1 className="app-title text-[2.4rem]">Welcome back</h1><p className="mt-1 text-sm text-mute">Use the ID issued by the academy, or your email.</p></div>
                     <label className="block"><span className={lab}>User ID or email</span><input name="username" autoComplete="username" required className={inputCls} placeholder="GSA-S-0001 or you@email.com" /></label>
                     <label className="block"><span className={lab}>Password</span><input name="password" type="password" autoComplete="current-password" required className={inputCls} /></label>
                     {err && <ErrorMsg text={err} />}
-                    <Btn type="submit" className="w-full py-3" disabled={busy}>{busy ? 'Signing in...' : 'Sign in'}</Btn>
+                    <Btn type="submit" className="w-full !py-3.5" disabled={busy}>{busy ? 'Signing in...' : 'Sign in'}</Btn>
                   </form>
                 ) : (
                   <form key="up" ref={formRef} onSubmit={signup} className="pop-in space-y-3">
-                    <div><h1 className="text-2xl font-extrabold">Create your account</h1><p className="mt-1 text-sm text-mute">The academy approves new accounts before first sign-in.</p></div>
+                    <div><h1 className="app-title text-[2.4rem]">Create your account</h1><p className="mt-1 text-sm text-mute">The academy approves new accounts before first sign-in.</p></div>
                     <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="I am a">
                       {([['student', 'Student / Parent'], ['staff', 'Coach / Staff']] as const).map(([v, l]) => (
                         <button type="button" key={v} role="radio" aria-checked={role === v} onClick={() => setRole(v)}
-                          className={cx('rounded-md border px-3 py-2.5 text-sm font-semibold transition', role === v ? 'border-brand bg-brand/10 text-brand' : 'border-line text-slate-600 hover:bg-soft')}>{l}</button>
+                          className={cx('rounded-xl border px-3 py-2.5 text-sm font-semibold transition', role === v ? 'border-brand bg-brand/10 text-brand' : 'border-line text-ink/60 hover:border-ink/25')}>{l}</button>
                       ))}
                     </div>
                     <label className="block"><span className={lab}>{role === 'student' ? "Student's full name" : 'Full name'}</span><input name="name" required className={inputCls} autoComplete="name" /></label>
@@ -151,13 +155,13 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
                     </div>
                     <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
                     {err && <ErrorMsg text={err} />}
-                    <Btn type="submit" className="w-full py-3" disabled={busy}>{busy ? 'Submitting...' : 'Sign up'}</Btn>
+                    <Btn type="submit" className="w-full !py-3.5" disabled={busy}>{busy ? 'Submitting...' : 'Sign up'}</Btn>
                   </form>
                 )}
 
                 <div className="my-5 flex items-center gap-3 text-xs text-mute"><span className="h-px flex-1 bg-line" />or<span className="h-px flex-1 bg-line" /></div>
                 {GOOGLE_ID ? <div ref={gbtn} className="flex min-h-11 justify-center" /> : (
-                  <button type="button" onClick={googleFallback} className="flex w-full items-center justify-center gap-3 rounded-full border border-line bg-surface py-2.5 text-sm font-semibold text-slate-700 hover:bg-soft">
+                  <button type="button" onClick={googleFallback} className="flex w-full items-center justify-center gap-3 rounded-full border border-line bg-surface py-3 text-sm font-semibold text-ink/80 hover:border-ink/25">
                     <GoogleG /> {tab === 'signin' ? 'Sign in with Google' : 'Sign up with Google'}
                   </button>
                 )}

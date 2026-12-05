@@ -24,7 +24,7 @@ class StaffPage extends StatelessWidget {
                 }
                 final r = rows[i - 1];
                 return Card(child: ListTile(
-                  leading: CircleAvatar(backgroundColor: flame, child: Text('${r['name']}'.isEmpty ? '?' : '${r['name']}'.substring(0, 1), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800))),
+                  leading: CircleAvatar(backgroundColor: navy, child: Text('${r['name']}'.isEmpty ? '?' : '${r['name']}'.substring(0, 1), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800))),
                   title: Text('${r['name']}', style: const TextStyle(fontWeight: FontWeight.w600)),
                   subtitle: Text('${s(r['sport'])} · ${r['students'] ?? 0} students'),
                   trailing: const Icon(Icons.chevron_right),

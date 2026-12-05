@@ -27,7 +27,7 @@ export function PayButton({ fee, onPaid }: { fee: any; onPaid: () => void }) {
       await loadRazorpay()
       new window.Razorpay({
         key: o.keyId, amount: o.amount, currency: o.currency, order_id: o.orderId, name: 'Global Sports Academy', description: fee.description,
-        prefill: { name: me?.name }, theme: { color: '#0b4aa2' },
+        prefill: { name: me?.name }, theme: { color: '#2d5bff' },
         handler: async (r: any) => { try { await api('/api/payments/verify', { body: r }); onPaid() } catch (e: any) { setErr(e.message) } },
         modal: { ondismiss: () => setBusy(false) },
       }).open()

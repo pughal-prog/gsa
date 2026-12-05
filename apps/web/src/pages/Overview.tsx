@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 import { useApi, inr, fdate } from '../lib'
 import { Card, PageHeader, Stat, Loading, ErrorMsg, Badge } from '../components/ui'
 
-const COLORS = ['#2540f2', '#ff5a1f', '#0fa968', '#6cb8ff', '#b8d200']
-const tip = { contentStyle: { background: '#ffffff', border: '1px solid #dde4f0', borderRadius: 12, color: '#0f1b33', boxShadow: '0 8px 24px -12px rgba(16,36,80,.25)' } }
+const COLORS = ['#2d5bff', '#0a0a0a', '#9fd600', '#7d9bff', '#16a34a']
+const tip = { contentStyle: { background: '#ffffff', border: '1px solid #e3e3df', borderRadius: 12, color: '#0a0a0a', boxShadow: '0 8px 24px -12px rgba(10,10,10,.25)' } }
 const label: Record<string, string> = { student_fee: 'Student fees', entry_fee: 'Entry fees', cash_prize: 'Cash prizes', equipment_sale: 'Equipment sales', other: 'Other' }
 
 export default function Overview() {
@@ -35,12 +35,12 @@ export default function Overview() {
           <div className="h-72" role="img" aria-label="Monthly income and expense chart">
             <ResponsiveContainer>
               <ComposedChart data={d.monthly}>
-                <CartesianGrid stroke="#e3e9f4" vertical={false} />
-                <XAxis dataKey="month" stroke="#5d6b86" fontSize={12} />
-                <YAxis stroke="#5d6b86" fontSize={12} tickFormatter={(v) => `${v / 1000}k`} />
+                <CartesianGrid stroke="#ececea" vertical={false} />
+                <XAxis dataKey="month" stroke="#7a7a7a" fontSize={12} />
+                <YAxis stroke="#7a7a7a" fontSize={12} tickFormatter={(v) => `${v / 1000}k`} />
                 <Tooltip {...tip} formatter={(v: number) => inr(v)} />
-                <Bar dataKey="income" name="Income" fill="#2540f2" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="expense" name="Expense" fill="#ff5a1f" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="income" name="Income" fill="#2d5bff" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="expense" name="Expense" fill="#0a0a0a" radius={[6, 6, 0, 0]} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -80,10 +80,10 @@ export default function Overview() {
           <div className="h-48" role="img" aria-label="Academic average by term">
             <ResponsiveContainer>
               <BarChart data={d.academic}>
-                <XAxis dataKey="period" stroke="#5d6b86" fontSize={11} />
-                <YAxis domain={[0, 100]} stroke="#5d6b86" fontSize={11} />
+                <XAxis dataKey="period" stroke="#7a7a7a" fontSize={11} />
+                <YAxis domain={[0, 100]} stroke="#7a7a7a" fontSize={11} />
                 <Tooltip {...tip} />
-                <Bar dataKey="avg" fill="#6cb8ff" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="avg" fill="#0a0a0a" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -96,7 +96,7 @@ export default function Overview() {
           {d.lowStock.length ? d.lowStock.map((e: any) => (
             <div key={e.id} className="flex justify-between text-sm"><span>{e.name}</span><span className="text-warn">{e.qty} left</span></div>
           )) : <p className="text-sm text-mute">All stocked.</p>}
-          <Link to="/app/stock" className="mt-3 inline-block text-sm text-sky hover:underline">Open equipment</Link>
+          <Link to="/app/stock" className="mt-3 inline-block text-sm font-semibold text-brand hover:underline">Open equipment</Link>
         </Card>
       </div>
 

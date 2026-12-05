@@ -48,7 +48,7 @@ class _StudentsPageState extends State<StudentsPage> {
 }
 
 /// Round initial used in the list and, via Hero, carried into the student screen.
-Widget initialAvatar(String name) => CircleAvatar(backgroundColor: royal, child: Text(name.isEmpty ? '?' : name.substring(0, 1).toUpperCase(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)));
+Widget initialAvatar(String name) => CircleAvatar(backgroundColor: royal, child: Text(name.isEmpty ? '?' : name.substring(0, 1).toUpperCase(), style: headline(20)));
 
 class StudentScreen extends StatelessWidget {
   final int id;
@@ -108,7 +108,7 @@ class _StudentViewState extends State<StudentView> {
             case 'Achievements':
               body = Column(children: [
                 section('Achievements', [
-                  for (final a in L(d['achievements'])) ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.emoji_events, color: flame),
+                  for (final a in L(d['achievements'])) ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.emoji_events, color: royal),
                       title: Text('${a['title']}', style: const TextStyle(fontWeight: FontWeight.w600)),
                       subtitle: Text('${s(a['sport'])} · ${s(a['event_date'])}'), trailing: Wrap(spacing: 4, children: [if (a['level'] != null) pill('${a['level']}', brand), if (a['age_category'] != null) pill('${a['age_category']}', leaf)])),
                   if (L(d['achievements']).isEmpty) const Text('No achievements yet'),

@@ -13,7 +13,7 @@ ACADEMY_NAME = "Global Sports Academy"
 [[d1_databases]]
 binding = "DB"
 database_name = "gsa-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "a1655736-cb60-4bba-898b-02ae3e7948d7"
 migrations_dir = "migrations"
 
 # Create with: wrangler r2 bucket create gsa-media

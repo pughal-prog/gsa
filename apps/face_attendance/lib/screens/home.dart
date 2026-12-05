@@ -31,8 +31,8 @@ class _HomeScreenState extends State<HomeScreen> {
     Color col; String title; String sub = '';
     switch (st) {
       case 'recorded': col = C.ok; title = '${r['name']}'; sub = '${r['type'] == 'EXIT' ? 'Exit' : 'Entry'} recorded at ${_t(r['at'])}'; break;
-      case 'duplicate': col = C.flame; title = '${r['name']}'; sub = 'Already recorded at ${_t(r['at'])}'; break;
-      case 'timeout': col = C.flame; title = 'No match'; sub = 'Face not recognised. Try again, or ask staff to mark manually.'; break;
+      case 'duplicate': col = C.warn; title = '${r['name']}'; sub = 'Already recorded at ${_t(r['at'])}'; break;
+      case 'timeout': col = C.warn; title = 'No match'; sub = 'Face not recognised. Try again, or ask staff to mark manually.'; break;
       case 'cancelled': col = Colors.black45; title = 'Scan cancelled'; break;
       default: col = C.bad; title = 'Scan failed'; sub = '${r['message'] ?? ''}';
     }
@@ -40,7 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
       width: double.infinity, padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border(left: BorderSide(color: col, width: 8))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(title, style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: col)),
+        Text(title.toUpperCase(), style: headline(38, color: col)),
         if (sub.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text(sub, style: const TextStyle(fontSize: 16))),
       ]),
     );
@@ -59,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
           final pending = s.queue['pending'] ?? 0;
           return Scaffold(
             appBar: AppBar(
-              title: Row(children: [Image.asset('assets/icon.png', height: 30), const SizedBox(width: 10), const Text('GSA Face Attendance', style: TextStyle(fontWeight: FontWeight.w800))]),
+              title: Row(children: [Image.asset('assets/icon.png', height: 30), const SizedBox(width: 10), const Text('GSA FACE ATTENDANCE')]),
               actions: [IconButton(tooltip: 'Admin', icon: const Icon(Icons.admin_panel_settings_outlined), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AdminGate(s: s))))],
             ),
             body: SafeArea(
@@ -67,18 +67,18 @@ class _HomeScreenState extends State<HomeScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 10), alignment: Alignment.center,
                   decoration: BoxDecoration(color: s.mode == 'EXIT' ? C.flame : C.brand, borderRadius: BorderRadius.circular(12)),
-                  child: Text(s.mode == 'EXIT' ? 'EXIT MODE' : 'ENTRY MODE', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 18, letterSpacing: 1)),
+                  child: Text(s.mode == 'EXIT' ? 'EXIT MODE' : 'ENTRY MODE', style: headline(26, color: s.mode == 'EXIT' ? C.cream : C.ink)),
                 ),
                 const SizedBox(height: 14),
                 SizedBox(
                   height: 190,
                   child: FilledButton(
                     onPressed: s.engineReady ? scan : null,
-                    style: FilledButton.styleFrom(backgroundColor: C.ink, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24))),
+                    style: FilledButton.styleFrom(backgroundColor: C.ink, foregroundColor: C.cream, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28))),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       const Icon(Icons.face_retouching_natural, size: 64, color: C.volt),
                       const SizedBox(height: 8),
-                      Text(s.engineReady ? 'TAP TO SCAN' : s.engineMessage, textAlign: TextAlign.center, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+                      Text(s.engineReady ? 'TAP TO SCAN' : s.engineMessage, textAlign: TextAlign.center, style: s.engineReady ? headline(40, color: C.cream) : const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                     ]),
                   ),
                 ),
@@ -113,7 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Container(
                   padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
                   child: Row(children: [
-                    Icon(s.syncing ? Icons.sync : pending > 0 ? Icons.cloud_off : Icons.cloud_done, color: pending > 0 ? C.flame : C.ok),
+                    Icon(s.syncing ? Icons.sync : pending > 0 ? Icons.cloud_off : Icons.cloud_done, color: pending > 0 ? C.warn : C.ok),
                     const SizedBox(width: 12),
                     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(pending > 0 ? '$pending waiting to upload' : 'All records uploaded', style: const TextStyle(fontWeight: FontWeight.w700)),
