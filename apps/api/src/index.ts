@@ -16,7 +16,7 @@ const app = new Hono<App>()
 
 app.use('*', secureHeaders({ crossOriginResourcePolicy: 'cross-origin' })) // gallery photos are shown on the web origin
 app.use('*', async (c, next) => {
-  const allowed = [c.env.WEB_ORIGIN, 'https://gsa-web.pages.dev', 'http://localhost:5173', 'http://localhost:4173', 'http://localhost:8081']
+  const allowed = [c.env.WEB_ORIGIN, 'https://gsa-web.pages.dev', 'https://globalsportsacademy.pages.dev', 'http://localhost:5173', 'http://localhost:4173', 'http://localhost:8081']
   return cors({ origin: (o) => (allowed.includes(o) ? o : ''), allowHeaders: ['Authorization', 'Content-Type'], maxAge: 86400 })(c, next)
 })
 
