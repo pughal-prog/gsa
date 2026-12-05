@@ -481,3 +481,8 @@ main a.text-brand:hover, .bg-white button.text-brand:hover { color: #1a36b8; }
 /* Page slide-in must not leave a transform behind: a transformed <main> would make fixed
    pop-ups (forms, sheets, the photo viewer) position against the page instead of the screen. */
 .page-in { animation-fill-mode: backwards !important; }
+
+/* The ripple effect sets position: relative on .rip, which must not break fixed buttons
+   (the assistant launcher on the sign-in page and the website). */
+.rip.fixed { position: fixed; }
+.rip.sticky { position: sticky; }

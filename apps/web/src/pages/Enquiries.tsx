@@ -1,8 +1,11 @@
 import { toast } from '../components/fx'
 import { useState } from 'react'
-import { Phone, MessageCircle, Trash2, Star, Check, EyeOff } from 'lucide-react'
+import { Phone, MessageCircle, Trash2, Star, Check, EyeOff, Plus } from 'lucide-react'
 import { api, useApi } from '../lib'
-import { Card, PageHeader, Loading, ErrorMsg, Empty, Badge, Btn, Tabs } from '../components/ui'
+import { Card, PageHeader, Loading, ErrorMsg, Empty, Badge, Btn, Tabs, FormModal } from '../components/ui'
+
+const WHO = ['Parent', 'Athlete', 'Coach', 'Student', 'Sports person', 'Other'].map((v) => ({ value: v, label: v }))
+const RATINGS = [5, 4, 3, 2, 1].map((n) => ({ value: n, label: `${n} star${n > 1 ? 's' : ''}` }))
 
 const STATUSES = ['new', 'contacted', 'joined', 'closed']
 const waLink = (p: string) => `https://wa.me/${p.replace(/\D/g, '').replace(/^(\d{10})$/, '91$1')}`
@@ -62,13 +65,36 @@ function Requests() {
 
 function Reviews() {
   const { data, loading, error, reload } = useApi<any>('/api/site/reviews')
+  const [adding, setAdding] = useState(false)
   if (loading) return <Loading />
   if (error) return <ErrorMsg text={error} />
   const rows: any[] = data?.reviews ?? []
+  const addBar = (
+    <Card className="mb-3 flex flex-wrap items-center justify-between gap-3 p-4">
+      <p className="max-w-xl text-sm text-mute">Add a testimonial from an athlete, coach or other sports person. Use only their real words, shared with their permission. It appears on the website straight away.</p>
+      <Btn onClick={() => setAdding(true)}><Plus size={15} /> Add testimonial</Btn>
+    </Card>
+  )
+  const form = adding && (
+    <FormModal title="Add testimonial" submitLabel="Publish" onClose={() => setAdding(false)}
+      fields={[
+        { name: 'name', label: 'Their name', required: true },
+        { name: 'who', label: 'Who they are', type: 'select', required: true, options: WHO, defaultValue: 'Athlete' },
+        { name: 'detail', label: 'Detail, for example "District level fencer" (optional)', defaultValue: '', span: 2 },
+        { name: 'rating', label: 'Rating', type: 'select', required: true, options: RATINGS, defaultValue: 5 },
+        { name: 'body', label: 'What they said', type: 'textarea', required: true },
+      ]}
+      onSubmit={async (v) => {
+        const relation = v.detail ? `${v.who} · ${v.detail}` : v.who
+        await api('/api/site/reviews', { body: { name: v.name, relation, rating: Number(v.rating) || 5, body: v.body } })
+        toast('Testimonial published'); reload()
+      }} />
+  )
   const set = async (id: number, status: string) => { try { await api(`/api/site/reviews/${id}`, { method: 'PATCH', body: { status } }); toast(status === 'approved' ? 'Review approved' : `Review ${status}`); reload() } catch (e: any) { toast(e.message || 'Could not update', 'error') } }
-  if (!rows.length) return <Card><Empty text="No reviews yet. Parents can post one from their account, and it waits here for your approval." /></Card>
+  if (!rows.length) return <>{addBar}<Card><Empty text="No reviews yet. Parents can post one from their account (Help page), and it waits here for your approval." /></Card>{form}</>
   return (
     <div className="space-y-3">
+      {addBar}{form}
       {rows.map((r) => (
         <Card key={r.id} className="p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">

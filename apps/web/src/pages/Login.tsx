@@ -1,7 +1,7 @@
 import { photo, SAMPLES } from '../images'
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { CheckCircle2, ShieldCheck, Fingerprint, IdCard } from 'lucide-react'
+import { CheckCircle2, ShieldCheck, Fingerprint, IdCard, ArrowLeft } from 'lucide-react'
 import { api, useAuth, cx } from '../lib'
 import { Btn, ErrorMsg } from '../components/ui'
 import { SITE } from '../site'
@@ -48,6 +48,9 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
       if (r.token) await finish(r.token); else setDone(r.message)
     } catch (e: any) { setErr(e.message) }
   }
+
+  // start the form at the top whenever the person switches between sign in and sign up
+  useEffect(() => { window.scrollTo(0, 0) }, [tab])
 
   useEffect(() => {
     if (!GOOGLE_ID) return
@@ -101,10 +104,10 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
         </div>
       </aside>
 
-      <main className="relative flex items-center justify-center p-4 py-10 sm:p-10">
+      <main className="relative flex min-h-[100svh] items-start justify-center px-4 pb-28 pt-3 sm:items-center sm:p-10">
         <div className="relative z-10 w-full max-w-md rise">
-          <div className="mb-8 flex justify-center lg:hidden"><Link to="/" className="lx-logo"><img src="/logo.png" alt="" /><span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-white/55">Academy</span></span></Link></div>
-          <div className="rounded-3xl border border-line bg-white p-6 text-ink shadow-[0_40px_120px_-40px_rgba(45,91,255,.5)] sm:p-9">
+          <div className="mb-5 flex items-center justify-between lg:hidden"><Link to="/" className="inline-flex w-20 items-center gap-1.5 text-sm font-semibold text-cream/60"><ArrowLeft size={16} /> Website</Link><Link to="/" className="lx-logo"><img src="/logo.png" alt="" /><span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-cream/55">Academy</span></span></Link><span className="w-20" aria-hidden /></div>
+          <div className="rounded-3xl border border-line bg-white p-5 text-ink shadow-[0_40px_120px_-40px_rgba(45,91,255,.5)] sm:p-9">
             {done ? (
               <div className="py-6 text-center">
                 <CheckCircle2 className="mx-auto text-leaf" size={52} />

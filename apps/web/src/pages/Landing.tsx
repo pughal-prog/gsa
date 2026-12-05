@@ -10,6 +10,7 @@ import { StoryHero, Statement, SportsRail, StackCards, Pathway, PhoneChapter, Dr
 import { Intro, Cursor, Magnet, Grain, AdmissionsBar, MobileDock, useSmoothScroll, useScrollSkew, smoothTo } from '../components/experience'
 import { appScreens } from '../components/appScreens'
 import { ParallaxGallery, Lightbox, type GalleryItem } from '../components/gallery'
+import { Voices } from '../components/voices'
 import { SAMPLES, CREDITS, photo, firstSample } from '../images'
 import { API, useApi, useAuth } from '../lib'
 import { SITE, fullAddress, mapsUrl } from '../site'
@@ -46,7 +47,7 @@ const faqs = [
   ['How are fees collected?', 'The academy sets a fee plan for each sport. Your bills and due dates appear in the app, and you are notified before they fall due.'],
   ['Is my child’s information safe?', 'Yes. Only the owner, the assigned coach and you can see your child’s record, and health details are limited to the owner and student.'],
 ]
-const nav: [string, string][] = [['Sports', 'sports'], ['Programmes', 'programmes'], ['Pathway', 'pathway'], ['App', 'app'], ['Gallery', 'gallery'], ['Contact', 'contact']]
+const nav: [string, string][] = [['Sports', 'sports'], ['Programmes', 'programmes'], ['Pathway', 'pathway'], ['App', 'app'], ['Gallery', 'gallery'], ['Reviews', 'reviews'], ['Contact', 'contact']]
 const APK_URL = 'https://github.com/pughal-prog/gsa/releases/latest/download/GlobalSportsAcademy.apk'
 const src = (k: string) => `${API}/public/gallery/file/${encodeURIComponent(k)}`
 
@@ -364,23 +365,8 @@ export default function Landing() {
         {!photos.length && <p className="lx-wrap mt-8 text-xs text-cream/45">Sample photos for design preview. The academy&rsquo;s own photos replace these once uploaded in the owner dashboard.</p>}
       </section>
 
-      {/* 10. reviews */}
-      {reviews.length > 0 && (
-        <section id="reviews" className="lx-wrap pb-28 sm:pb-36">
-          <Reveal><p className="lx-kicker"><Scramble text="Parent voices" /></p><h2 className="lx-h2 mt-5"><Words lines={['What families say']} /></h2></Reveal>
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {reviews.slice(0, 6).map((r, i) => (
-              <Reveal key={r.id} delay={(i % 3) * 80}>
-                <figure className="lx-tile h-full">
-                  <div className="flex gap-0.5 text-gold" aria-label={`${r.rating} out of 5`}>{Array.from({ length: r.rating }).map((_, n) => <Star key={n} size={16} fill="currentColor" />)}</div>
-                  <blockquote className="mt-4 text-lg leading-relaxed text-cream/85">{r.body}</blockquote>
-                  <figcaption className="mt-5 text-sm"><b>{r.name}</b>{r.relation && <span className="text-cream/50"> · {r.relation}</span>}</figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* 10. voices: approved reviews from parents, athletes and coaches */}
+      <Voices reviews={reviews} phoneIntl={SITE.phoneIntl} />
 
       {/* 11. FAQ */}
       <section id="faq" className="lx-wrap grid gap-12 pb-28 sm:pb-36 lg:grid-cols-[.8fr_1.2fr]">
