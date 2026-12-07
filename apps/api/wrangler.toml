@@ -8,6 +8,8 @@ WEB_ORIGIN = "https://globalsportsacademy.in"
 GOOGLE_CLIENT_ID = "1096600533188-a3sq311vksegnupn00u450ilhvpgqhd1.apps.googleusercontent.com"
 LATE_GRACE_MINUTES = "10"
 ACADEMY_NAME = "Global Sports Academy"
+# Sender for sign-up codes and approval emails (domain verified in Resend). Secret RESEND_API_KEY is set in Cloudflare.
+MAIL_FROM = "Global Sports Academy <no-reply@globalsportsacademy.in>"
 
 # Local dev works as is. For production run: wrangler d1 create gsa-db, then paste its real database_id below.
 [[d1_databases]]

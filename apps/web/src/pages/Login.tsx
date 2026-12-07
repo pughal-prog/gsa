@@ -27,6 +27,9 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
   const [info, setInfo] = useState('')
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState('')
+  const [otp, setOtp] = useState<{ email: string; body: any } | null>(null) // set once a code has been emailed
+  const [code, setCode] = useState('')
+  const [wait, setWait] = useState(0) // seconds until another code can be sent
   const formRef = useRef<HTMLFormElement>(null)
   const gbtn = useRef<HTMLDivElement>(null)
   const live = useRef({ tab, role })
@@ -48,6 +51,12 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
       if (r.token) await finish(r.token); else setDone(r.message)
     } catch (e: any) { setErr(e.message) }
   }
+
+  useEffect(() => {
+    if (wait <= 0) return
+    const t = setTimeout(() => setWait((w) => w - 1), 1000)
+    return () => clearTimeout(t)
+  }, [wait])
 
   // start the form at the top whenever the person switches between sign in and sign up
   useEffect(() => { window.scrollTo(0, 0) }, [tab])
@@ -78,8 +87,22 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
     setBusy(true)
     try {
       const body: any = Object.fromEntries(f.entries()); delete body.again; body.role = role
-      setDone((await api('/auth/signup', { body })).message)
+      const r = await api('/auth/signup/start', { body })
+      setOtp({ email: r.email, body }); setCode(''); setWait(r.resendIn ?? 60); setInfo(r.message ?? '')
     } catch (er: any) { setErr(er.message) } finally { setBusy(false) }
+  }
+  const verify = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); setErr('')
+    if (code.length !== 6) return setErr('Enter the 6-digit code from your email')
+    setBusy(true)
+    try { setDone((await api('/auth/signup/verify', { body: { email: otp!.email, code } })).message); setOtp(null) }
+    catch (er: any) { setErr(er.message) } finally { setBusy(false) }
+  }
+  const resend = async () => {
+    if (!otp || wait > 0) return
+    setErr(''); setBusy(true)
+    try { const r = await api('/auth/signup/start', { body: otp.body }); setCode(''); setWait(r.resendIn ?? 60); setInfo('A new code is on its way. Check your inbox and spam folder.') }
+    catch (er: any) { setErr(er.message) } finally { setBusy(false) }
   }
   const googleFallback = () => setErr('Google sign-in is not switched on yet. Add VITE_GOOGLE_CLIENT_ID to the web app settings (see README).')
   const lab = 'mb-1.5 block text-xs font-semibold text-ink/70'
@@ -119,7 +142,7 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
               <>
                 <div className="mb-7 grid grid-cols-2 rounded-full bg-soft p-1" role="tablist">
                   {(['signin', 'signup'] as Tab[]).map((t) => (
-                    <button key={t} role="tab" aria-selected={tab === t} onClick={() => { setTab(t); setErr('') }}
+                    <button key={t} role="tab" aria-selected={tab === t} onClick={() => { setTab(t); setErr(''); setOtp(null); setInfo('') }}
                       className={cx('rounded-full py-2.5 text-sm font-semibold transition', tab === t ? 'bg-ink text-white' : 'text-mute hover:text-ink')}>{t === 'signin' ? 'Sign in' : 'Sign up'}</button>
                   ))}
                 </div>
@@ -133,7 +156,25 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
                     <Btn type="submit" className="w-full !py-3.5" disabled={busy}>{busy ? 'Signing in...' : 'Sign in'}</Btn>
                   </form>
                 ) : (
-                  <form key="up" ref={formRef} onSubmit={signup} className="pop-in space-y-3">
+                  <>
+                  {otp && (
+                    <form onSubmit={verify} className="pop-in space-y-4">
+                      <div><h1 className="app-title text-[2.4rem]">Check your email</h1>
+                        <p className="mt-1 text-sm text-mute">We sent a 6-digit code to <b className="text-ink">{otp.email}</b>. Enter it below to finish signing up.</p></div>
+                      <label className="block"><span className={lab}>Verification code</span>
+                        <input value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" autoFocus
+                          placeholder="------" aria-label="6-digit code" className={cx(inputCls, 'text-center font-mono text-2xl tracking-[.5em]')} /></label>
+                      {info && !err && <p className="text-xs text-mute">{info}</p>}
+                      {err && <ErrorMsg text={err} />}
+                      <Btn type="submit" className="w-full !py-3.5" disabled={busy || code.length !== 6}>{busy ? 'Checking...' : 'Verify and sign up'}</Btn>
+                      <div className="flex items-center justify-between text-xs">
+                        <button type="button" className="font-semibold text-brand hover:underline disabled:text-mute disabled:no-underline" disabled={busy || wait > 0} onClick={resend}>{wait > 0 ? `Send a new code in ${wait}s` : 'Send a new code'}</button>
+                        <button type="button" className="font-semibold text-ink/60 hover:underline" onClick={() => { setOtp(null); setErr(''); setInfo('') }}>Change email</button>
+                      </div>
+                      <p className="text-center text-xs text-mute">The code expires in 10 minutes. Can't find it? Check your spam folder.</p>
+                    </form>
+                  )}
+                  <form key="up" ref={formRef} onSubmit={signup} className={cx('pop-in space-y-3', otp && 'hidden')}>
                     <div><h1 className="app-title text-[2.4rem]">Create your account</h1><p className="mt-1 text-sm text-mute">The academy approves new accounts before first sign-in.</p></div>
                     <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="I am a">
                       {([['student', 'Student / Parent'], ['staff', 'Coach / Staff']] as const).map(([v, l]) => (
@@ -158,10 +199,13 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
                     </div>
                     <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
                     {err && <ErrorMsg text={err} />}
-                    <Btn type="submit" className="w-full !py-3.5" disabled={busy}>{busy ? 'Submitting...' : 'Sign up'}</Btn>
+                    <Btn type="submit" className="w-full !py-3.5" disabled={busy}>{busy ? 'Sending code...' : 'Sign up'}</Btn>
+                    <p className="text-center text-xs text-mute">We will email you a 6-digit code to confirm your address.</p>
                   </form>
+                  </>
                 )}
 
+                <div className={cx(otp && tab === 'signup' && 'hidden')}>
                 <div className="my-5 flex items-center gap-3 text-xs text-mute"><span className="h-px flex-1 bg-line" />or<span className="h-px flex-1 bg-line" /></div>
                 {GOOGLE_ID ? <div ref={gbtn} className="flex min-h-11 justify-center" /> : (
                   <button type="button" onClick={googleFallback} className="flex w-full items-center justify-center gap-3 rounded-full border border-line bg-surface py-3 text-sm font-semibold text-ink/80 hover:border-ink/25">
@@ -170,6 +214,7 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
                 )}
                 <p className="mt-4 text-center text-xs text-mute">{tab === 'signin' ? 'Google works for emails already registered. New here? ' : 'Already registered? '}
                   <button className="font-semibold text-brand hover:underline" onClick={() => { setTab(tab === 'signin' ? 'signup' : 'signin'); setErr('') }}>{tab === 'signin' ? 'Sign up' : 'Sign in'}</button></p>
+                </div>
               </>
             )}
           </div>

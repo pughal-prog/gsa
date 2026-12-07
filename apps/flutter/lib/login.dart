@@ -188,7 +188,29 @@ class _SignUpState extends State<SignUp> {
   String role = 'student';
   final c = {for (final k in ['name', 'email', 'phone', 'password', 'parent_name']) k: TextEditingController()};
   bool busy = false, done = false;
-  String err = '';
+  String err = '', info = '';
+  String? otpEmail; // set once a code has been emailed
+  Map<String, dynamic> body = {};
+  final code = TextEditingController();
+  int wait = 0; // seconds until another code can be sent
+  Timer? ticker;
+
+  @override
+  void dispose() {
+    ticker?.cancel();
+    code.dispose();
+    for (final x in c.values) { x.dispose(); }
+    super.dispose();
+  }
+
+  void startWait(int s) {
+    ticker?.cancel();
+    setState(() => wait = s);
+    ticker = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted || wait <= 1) { t.cancel(); if (mounted) setState(() => wait = 0); return; }
+      setState(() => wait--);
+    });
+  }
 
   @override
   void initState() {
@@ -197,14 +219,47 @@ class _SignUpState extends State<SignUp> {
     if (widget.name != null) c['name']!.text = widget.name!;
   }
 
+  /// Step 1: check the form and email a 6-digit code.
   Future<void> go() async {
     setState(() { busy = true; err = ''; });
     try {
-      await Api.post('/auth/signup', {
+      body = {
         'role': role, 'name': c['name']!.text.trim(), 'email': c['email']!.text.trim(), 'phone': c['phone']!.text.trim(),
         'password': c['password']!.text, if (role == 'student') 'parent_name': c['parent_name']!.text.trim(),
-      });
+      };
+      final r = await Api.post('/auth/signup/start', body);
+      code.clear();
+      setState(() { otpEmail = r['email'] as String; info = (r['message'] ?? '') as String; });
+      startWait((r['resendIn'] ?? 60) as int);
+    } catch (e) {
+      setState(() => err = e.toString());
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  /// Step 2: check the code; the account is then created and waits for owner approval.
+  Future<void> verify() async {
+    if (code.text.trim().length != 6) { setState(() => err = 'Enter the 6-digit code from your email'); return; }
+    setState(() { busy = true; err = ''; });
+    try {
+      await Api.post('/auth/signup/verify', {'email': otpEmail, 'code': code.text.trim()});
       setState(() => done = true);
+    } catch (e) {
+      setState(() => err = e.toString());
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> resend() async {
+    if (wait > 0 || busy) return;
+    setState(() { busy = true; err = ''; });
+    try {
+      final r = await Api.post('/auth/signup/start', body);
+      code.clear();
+      setState(() => info = 'A new code is on its way. Check your inbox and spam folder.');
+      startWait((r['resendIn'] ?? 60) as int);
     } catch (e) {
       setState(() => err = e.toString());
     } finally {
@@ -221,9 +276,36 @@ class _SignUpState extends State<SignUp> {
       return Scaffold(appBar: AppBar(), body: Padding(padding: const EdgeInsets.all(28), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         const Icon(Icons.check_circle, size: 64, color: leaf), const SizedBox(height: 12),
         Text('REGISTRATION RECEIVED', style: headline(34)), const SizedBox(height: 8),
-        const Text('The academy owner has been notified. You can sign in once your account is approved.', textAlign: TextAlign.center),
+        const Text('Your email is verified and the academy owner has been notified. You can sign in once your account is approved.', textAlign: TextAlign.center),
         const SizedBox(height: 24), FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Back')),
       ])));
+    }
+    if (otpEmail != null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Verify email')),
+        body: ListView(padding: const EdgeInsets.all(24), children: [
+          Text('CHECK YOUR EMAIL', style: headline(34)),
+          const SizedBox(height: 8),
+          Text('We sent a 6-digit code to $otpEmail. Enter it below to finish signing up.', style: const TextStyle(color: Colors.black54)),
+          const SizedBox(height: 20),
+          TextField(
+            controller: code, autofocus: true, keyboardType: TextInputType.number, maxLength: 6, textAlign: TextAlign.center,
+            autofillHints: const [AutofillHints.oneTimeCode], onSubmitted: (_) => verify(),
+            style: const TextStyle(fontSize: 28, letterSpacing: 12, fontWeight: FontWeight.w700),
+            decoration: const InputDecoration(labelText: 'Verification code', counterText: ''),
+          ),
+          if (info.isNotEmpty && err.isEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(info, style: const TextStyle(color: Colors.black54, fontSize: 13))),
+          if (err.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(err, style: const TextStyle(color: Colors.red))),
+          const SizedBox(height: 16),
+          FilledButton(onPressed: busy ? null : verify, child: busy ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Verify and sign up')),
+          const SizedBox(height: 8),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            TextButton(onPressed: (busy || wait > 0) ? null : resend, child: Text(wait > 0 ? 'Send a new code in ${wait}s' : 'Send a new code')),
+            TextButton(onPressed: () => setState(() { otpEmail = null; err = ''; info = ''; }), child: const Text('Change email')),
+          ]),
+          const Text('The code expires in 10 minutes. Can\'t find it? Check your spam folder.', textAlign: TextAlign.center, style: TextStyle(color: Colors.black45, fontSize: 12)),
+        ]),
+      );
     }
     return Scaffold(
       appBar: AppBar(title: const Text('Create account')),
@@ -236,7 +318,7 @@ class _SignUpState extends State<SignUp> {
         if (role == 'student') f('parent_name', 'Parent / guardian name'),
         f('password', 'Password (8+ characters)', obscure: true),
         if (err.isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(err, style: const TextStyle(color: Colors.red))),
-        FilledButton(onPressed: busy ? null : go, child: busy ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Submit for approval')),
+        FilledButton(onPressed: busy ? null : go, child: busy ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Send verification code')),
       ]),
     );
   }
