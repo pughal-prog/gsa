@@ -48,7 +48,7 @@ const faqs = [
   ['Is my child’s information safe?', 'Yes. Only the owner, the assigned coach and you can see your child’s record, and health details are limited to the owner and student.'],
 ]
 const nav: [string, string][] = [['Sports', 'sports'], ['Programmes', 'programmes'], ['Pathway', 'pathway'], ['App', 'app'], ['Gallery', 'gallery'], ['Reviews', 'reviews'], ['Contact', 'contact']]
-const APK_URL = 'https://github.com/pughal-prog/gsa/releases/latest/download/GlobalSportsAcademy.apk'
+const APK_URL = `${API}/public/app/android` // served from the R2 bucket by the API
 const src = (k: string) => `${API}/public/gallery/file/${encodeURIComponent(k)}`
 
 function TrialForm({ compact, sportList }: { compact?: boolean; sportList: { id: number; name: string }[] }) {

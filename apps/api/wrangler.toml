@@ -16,11 +16,11 @@ database_name = "gsa-db"
 database_id = "a1655736-cb60-4bba-898b-02ae3e7948d7"
 migrations_dir = "migrations"
 
-# Create with: wrangler r2 bucket create gsa-media
-# R2 is off until R2 is enabled on the account. Then run: wrangler r2 bucket create gsa-media, and uncomment these 3 lines.
-# [[r2_buckets]]
-# binding = "MEDIA"
-# bucket_name = "gsa-media"
+# R2 bucket (created 2026-12-07, private). Holds gallery photos, student media and the Android APK
+# (key downloads/GlobalSportsAcademy.apk, served publicly by GET /public/app/android).
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "gsa-media"
 
 [triggers]
 # 03:00 UTC = 08:30 IST fee reminders, 14:30 UTC = 20:00 IST absent marking

@@ -69,6 +69,15 @@ jobs:
           name: GlobalSportsAcademy-apk
           path: apps/flutter/GlobalSportsAcademy.apk
 
+      - name: Upload APK to Cloudflare R2 (website download)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare secrets not set, skipping R2 upload"; exit 0; fi
+          npx --yes wrangler@4 r2 object put gsa-media/downloads/GlobalSportsAcademy.apk --file GlobalSportsAcademy.apk --content-type application/vnd.android.package-archive --remote
+          echo "APK uploaded. Website download: https://gsa-api.pughalanarulmani.workers.dev/public/app/android"
+
       - name: Publish release (direct download link)
         uses: softprops/action-gh-release@v2
         with:

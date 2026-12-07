@@ -42,6 +42,27 @@ publicApi.get('/gallery/file/*', async (c) => {
   return new Response(obj.body, { headers: { 'Content-Type': obj.type, 'Cache-Control': 'public, max-age=86400' } })
 })
 
+// Android app download, streamed from R2 (the GitHub repo is private, so release links do not work for visitors).
+const APPS: Record<string, { key: string; file: string }> = {
+  android: { key: 'downloads/GlobalSportsAcademy.apk', file: 'GlobalSportsAcademy.apk' },
+}
+publicApi.get('/app/:name', async (c) => {
+  const app = APPS[c.req.param('name')]
+  if (!app || !c.env.MEDIA) return c.text('The app download is not available yet. Please try again later.', 404)
+  const obj = await c.env.MEDIA.get(app.key)
+  if (!obj) return c.text('The app download is not available yet. Please try again later.', 404)
+  return new Response(obj.body, {
+    headers: {
+      'Content-Type': 'application/vnd.android.package-archive',
+      'Content-Disposition': `attachment; filename="${app.file}"`,
+      'Content-Length': String(obj.size),
+      ETag: obj.httpEtag,
+      'Last-Modified': obj.uploaded.toUTCString(),
+      'Cache-Control': 'public, max-age=300',
+    },
+  })
+})
+
 publicApi.get('/reviews', async (c) => {
   c.header('Cache-Control', 'public, max-age=300')
   return c.json({ reviews: await all(c.env.DB, "SELECT id, name, relation, rating, body, created_at FROM reviews WHERE status = 'approved' ORDER BY id DESC LIMIT 30") })
