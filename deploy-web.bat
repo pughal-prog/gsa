@@ -1,10 +1,12 @@
 @echo off
-rem Builds the GSA website and publishes it to Cloudflare Pages (project "globalsportsacademy",
-rem custom domain globalsportsacademy.in). The API, database and mobile apps are not touched.
+rem Builds the GSA website and uploads it to the spare Cloudflare Pages project "globalsportsacademy"
+rem (globalsportsacademy.pages.dev). The live site globalsportsacademy.in is the "gsa-web" project,
+rem which redeploys by itself on every push to GitHub. The API, database and mobile apps are not touched.
 set ROOT=%~dp0
 cd /d %ROOT%
 echo.
-echo  This builds the website and publishes it to PRODUCTION (globalsportsacademy.in).
+echo  This builds the website and uploads it to globalsportsacademy.pages.dev (a spare copy).
+echo  The live site globalsportsacademy.in updates by itself when you push to GitHub.
 echo  The API, the database and the mobile apps are not changed.
 echo.
 choice /c YN /m "Deploy the website now"
@@ -20,7 +22,7 @@ cd /d %ROOT%apps\web
 call npm run deploy -- --commit-dirty=true || goto fail
 
 echo.
-echo  Done. Open https://globalsportsacademy.in and press Ctrl+Shift+R to see the new version.
+echo  Done. Open https://globalsportsacademy.pages.dev and press Ctrl+Shift+R to see this copy.
 echo  If the last line above shows a long preview address instead of the production one,
 echo  tell Claude: the Pages production branch may have a different name.
 echo.

@@ -4,7 +4,7 @@ rem Includes the R2 bucket binding (gsa-media) for gallery photos, student media
 set ROOT=%~dp0
 cd /d %ROOT%
 echo.
-echo  This publishes the API to PRODUCTION (gsa-api.pughalanarulmani.workers.dev).
+echo  This publishes the API to PRODUCTION (api.globalsportsacademy.in).
 echo  The website, the database data and the mobile apps are not changed.
 echo.
 choice /c YN /m "Deploy the API now"
@@ -20,7 +20,7 @@ cd /d %ROOT%apps\api
 call npx wrangler deploy || goto fail
 
 echo.
-echo  Done. Check the APK link: https://gsa-api.pughalanarulmani.workers.dev/public/app/android
+echo  Done. Check the APK link: https://api.globalsportsacademy.in/public/app/android
 echo  (it says "not available yet" until the first APK is uploaded to R2).
 echo.
 pause

@@ -29,5 +29,5 @@ crons = ["0 3 * * *", "30 14 * * *"]
 # Secrets (wrangler secret put NAME): JWT_SECRET, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET,
 # RAZORPAY_WEBHOOK_SECRET, BIOMETRIC_DEVICE_KEY, WHATSAPP_TOKEN, WHATSAPP_PHONE_ID, WHATSAPP_TEMPLATE
 
-# Production API domain (zone must be on Cloudflare). Uncomment after the first deploy:
-# routes = [{ pattern = "api.globalsportsacademy.in", custom_domain = true }]
+# Production API domain (zone globalsportsacademy.in is on Cloudflare). gsa-api.pughalanarulmani.workers.dev also stays on for the installed apps.
+routes = [{ pattern = "api.globalsportsacademy.in", custom_domain = true }]
