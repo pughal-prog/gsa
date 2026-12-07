@@ -95,7 +95,7 @@ class AdminHome extends StatelessWidget {
   }
 
   Widget _tile(BuildContext c, IconData i, String t, String sub, Future<void> Function() f) => Card(
-      child: ListTile(leading: Icon(i, color: C.brand), title: Text(t, style: const TextStyle(fontWeight: FontWeight.w700)), subtitle: Text(sub), trailing: const Icon(Icons.chevron_right), onTap: f));
+      child: ListTile(leading: Icon(i, color: C.cobalt), title: Text(t, style: const TextStyle(fontWeight: FontWeight.w700)), subtitle: Text(sub), trailing: const Icon(Icons.chevron_right), onTap: f));
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -296,7 +296,7 @@ class _EnrolCaptureState extends State<EnrolCapture> {
                 Positioned(top: 10, left: 10, child: Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5), decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(12)),
                     child: Text(camNow == 'front' ? 'Front camera' : 'Rear camera', style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)))),
               ])))
-            : Icon(err != null ? Icons.error_outline : Icons.face, size: 72, color: err != null ? C.bad : C.brand))),
+            : Icon(err != null ? Icons.error_outline : Icons.face, size: 72, color: err != null ? C.bad : C.cobalt))),
         const SizedBox(height: 12),
         if (err == null) Text('$pct% ENROLLED', style: headline(40)),
         if (err == null) Text('$count of $needed photos captured${lastMs != null ? '  ·  check ${lastMs}ms' : ''}', style: const TextStyle(fontSize: 14, color: Colors.black54)),

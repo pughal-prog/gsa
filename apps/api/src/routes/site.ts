@@ -45,6 +45,7 @@ publicApi.get('/gallery/file/*', async (c) => {
 // Android app download, streamed from R2 (the GitHub repo is private, so release links do not work for visitors).
 const APPS: Record<string, { key: string; file: string }> = {
   android: { key: 'downloads/GlobalSportsAcademy.apk', file: 'GlobalSportsAcademy.apk' },
+  face: { key: 'downloads/GSAFaceAttendance.apk', file: 'GSAFaceAttendance.apk' }, // kiosk app for the academy's attendance phone
 }
 publicApi.get('/app/:name', async (c) => {
   const app = APPS[c.req.param('name')]

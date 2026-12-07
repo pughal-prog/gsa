@@ -25,7 +25,7 @@ class OverviewPage extends StatelessWidget {
           return RefreshIndicator(onRefresh: () async => reload(), child: ListView(padding: const EdgeInsets.all(16), children: [
             Reveal(child: Container(
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(22), gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF121212), Color(0xFF1E2A78), Color(0xFFFF5B2E)], stops: [0, .62, 1])),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(22), gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF0A0A0A), Color(0xFF161616), Color(0xFF2D5BFF)], stops: [0, .55, 1])),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('Income this month', style: TextStyle(color: Colors.white70, fontSize: 13)),
                 const SizedBox(height: 6),
@@ -33,7 +33,7 @@ class OverviewPage extends StatelessWidget {
                 const SizedBox(height: 14),
                 Row(children: [
                   Expanded(child: Text('Expenses ${inr(nv(m['expense']))}', style: const TextStyle(color: Colors.white70, fontSize: 13))),
-                  Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFFFFD84D), shape: BoxShape.circle)),
+                  Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFFC6FF00), shape: BoxShape.circle)),
                   const SizedBox(width: 6),
                   Text('${nv(k['students']).round()} active students', style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
                 ]),
@@ -160,7 +160,7 @@ class MorePage extends StatelessWidget {
   const MorePage({super.key, required this.onSignOut});
   @override
   Widget build(BuildContext context) {
-    Widget item(IconData i, String t, String sub, Widget page) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Card(child: ListTile(leading: Icon(i, color: royal), title: Text(t, style: const TextStyle(fontWeight: FontWeight.w600)), subtitle: Text(sub), trailing: const Icon(Icons.chevron_right),
+    Widget item(IconData i, String t, String sub, Widget page) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Card(child: ListTile(leading: Icon(i, color: cobalt), title: Text(t, style: const TextStyle(fontWeight: FontWeight.w600)), subtitle: Text(sub), trailing: const Icon(Icons.chevron_right),
         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => page)))));
     return ListView(padding: const EdgeInsets.all(16), children: [
       item(Icons.how_to_reg_outlined, 'Approvals', 'New students and coaches waiting', const ApprovalsPage()),
@@ -264,7 +264,7 @@ class _EnquiriesPageState extends State<EnquiriesPage> {
                 return Reveal(index: i, child: Dismissible(
                   key: ValueKey('enq-${e['id']}-$st'),
                   background: swipeBg(leaf, Icons.phone_in_talk, 'Contacted', Alignment.centerLeft),
-                  secondaryBackground: swipeBg(const Color(0xFF6F675C), Icons.check, 'Close', Alignment.centerRight),
+                  secondaryBackground: swipeBg(const Color(0xFF6B6B6B), Icons.check, 'Close', Alignment.centerRight),
                   confirmDismiss: (dir) async {
                     final to = dir == DismissDirection.startToEnd ? 'contacted' : 'closed';
                     HapticFeedback.mediumImpact();

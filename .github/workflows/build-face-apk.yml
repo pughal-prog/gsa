@@ -60,6 +60,16 @@ jobs:
           name: GSAFaceAttendance-apk
           path: apps/face_attendance/GSAFaceAttendance.apk
 
+      - name: Upload APK to Cloudflare R2 (direct phone download)
+        if: ${{ github.event.inputs.api_url == '' || github.event.inputs.api_url == 'https://gsa-api.pughalanarulmani.workers.dev' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare secrets not set, skipping R2 upload"; exit 0; fi
+          npx --yes wrangler@4 r2 object put gsa-media/downloads/GSAFaceAttendance.apk --file GSAFaceAttendance.apk --content-type application/vnd.android.package-archive --remote
+          echo "APK uploaded. Phone download: https://api.globalsportsacademy.in/public/app/face"
+
       - name: Publish release (direct download link)
         uses: softprops/action-gh-release@v2
         with:

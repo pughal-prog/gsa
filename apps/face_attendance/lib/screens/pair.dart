@@ -46,7 +46,7 @@ class _PairScreenState extends State<PairScreen> {
               Text('GLOBAL SPORTS ACADEMY', textAlign: TextAlign.center, style: headline(40, color: C.cream)),
               const SizedBox(height: 8),
               const Text('Pair this phone with the academy. In the GSA website open Face attendance, add a device and enter the 10 character code here.',
-                  textAlign: TextAlign.center, style: TextStyle(color: Color(0xBFF2EDE4))),
+                  textAlign: TextAlign.center, style: TextStyle(color: Color(0xBFFFFFFF))),
               const SizedBox(height: 28),
               TextField(controller: code, textCapitalization: TextCapitalization.characters, inputFormatters: [PairCodeFormatter()], autocorrect: false, enableSuggestions: false, textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 22, letterSpacing: 4), decoration: const InputDecoration(hintText: 'XXXXX-XXXXX')),

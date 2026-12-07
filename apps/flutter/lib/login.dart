@@ -50,7 +50,7 @@ class _WelcomeState extends State<Welcome> {
           tween: Tween(begin: 0, end: 1), duration: const Duration(seconds: 7), curve: Curves.easeInOut,
           builder: (c, v, _) => Container(decoration: BoxDecoration(gradient: LinearGradient(
             begin: Alignment(-1 + v * .6, -1), end: Alignment(1, 1),
-            colors: [const Color(0xFFFF5B2E).withOpacity(.5), const Color(0xFF1E2A78).withOpacity(.45), const Color(0xFF121212).withOpacity(.92)],
+            colors: [const Color(0xFF2D5BFF).withOpacity(.45), const Color(0xFF0A0A0A).withOpacity(.5), const Color(0xFF0A0A0A).withOpacity(.92)],
             stops: const [0, .45, 1]))),
         ),
         SafeArea(
@@ -163,7 +163,7 @@ class _SignInState extends State<SignIn> {
           onTap: busy ? null : google,
           child: Container(
             height: 50,
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(6), border: Border.all(color: const Color(0xFFE2D9CB))),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(6), border: Border.all(color: const Color(0xFFE3E3DF))),
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: const [
               Text('G', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF4285F4))),
               SizedBox(width: 10),
