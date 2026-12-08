@@ -1,7 +1,7 @@
 import { toast } from '../components/fx'
 import { useState } from 'react'
 import { Phone, MessageCircle, Trash2, Star, Check, EyeOff, Plus } from 'lucide-react'
-import { api, useApi } from '../lib'
+import { api, useApi, ftime } from '../lib'
 import { Card, PageHeader, Loading, ErrorMsg, Empty, Badge, Btn, Tabs, FormModal } from '../components/ui'
 
 const WHO = ['Parent', 'Athlete', 'Coach', 'Student', 'Sports person', 'Other'].map((v) => ({ value: v, label: v }))
@@ -44,7 +44,7 @@ function Requests() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2"><span className="text-base font-bold">{e.name}</span><Badge>{e.status}</Badge></div>
-                  <div className="mt-1 text-sm text-mute">{[e.sport, e.child_age && `age ${e.child_age}`, String(e.created_at).slice(0, 16).replace('T', ' ')].filter(Boolean).join(' · ')}</div>
+                  <div className="mt-1 text-sm text-mute">{[e.sport, e.child_age && `age ${e.child_age}`, ftime(e.created_at)].filter(Boolean).join(' · ')}</div>
                   {e.message && <p className="mt-2 max-w-xl text-sm">{e.message}</p>}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">

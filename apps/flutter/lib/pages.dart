@@ -129,14 +129,14 @@ class _NotificationsPageState extends State<NotificationsPage> {
             return ListView.separated(padding: const EdgeInsets.fromLTRB(16, 8, 16, 90), itemCount: rows.length + 1, separatorBuilder: (_, __) => const SizedBox(height: 8), itemBuilder: (c, i) {
               if (i == 0) {
                 return Align(alignment: Alignment.centerRight, child: TextButton.icon(icon: const Icon(Icons.ios_share, size: 18), label: const Text('PDF / Excel'), onPressed: () => exportData(c, title: 'Notifications', filename: 'notifications',
-                    head: ['When', 'To', 'Title', 'Message'], rows: [for (final n in rows) [s(n['created_at']), n['recipients'] != null && n['recipients'] > 1 ? 'All parents (${n['recipients']})' : s(n['student']), s(n['title']), s(n['body'])]])));
+                    head: ['When', 'To', 'Title', 'Message'], rows: [for (final n in rows) [istTime(n['created_at']), n['recipients'] != null && n['recipients'] > 1 ? 'All parents (${n['recipients']})' : s(n['student']), s(n['title']), s(n['body'])]])));
               }
               final n = rows[i - 1];
               final group = n['recipients'] != null && n['recipients'] > 1;
               return Card(child: ListTile(
                 leading: CircleAvatar(backgroundColor: brand, child: Icon(group ? Icons.campaign : Icons.notifications, color: Colors.white, size: 20)),
                 title: Text(s(n['title']), style: const TextStyle(fontWeight: FontWeight.w600)),
-                subtitle: Text('${s(n['body'])}\n${s(n['created_at'])}${group ? ' · to ${n['recipients']} parents' : n['student'] != null ? ' · ${n['student']}' : ''}'),
+                subtitle: Text('${s(n['body'])}\n${istTime(n['created_at'])}${group ? ' · to ${n['recipients']} parents' : n['student'] != null ? ' · ${n['student']}' : ''}'),
                 isThreeLine: true,
                 trailing: owner ? IconButton(tooltip: 'Delete', icon: const Icon(Icons.delete_outline, color: flame), onPressed: () async {
                   if (await confirm(c, group ? 'Delete this announcement for all ${n['recipients']} recipients?' : 'Delete this notification?') && c.mounted && await attempt(c, () => Api.delete('/api/notifications/${n['batch'] ?? n['id']}'), ok: 'Deleted')) setState(() => refresh++);
@@ -273,7 +273,7 @@ class _EnquiriesPageState extends State<EnquiriesPage> {
                   },
                   child: Card(child: ListTile(
                   title: Row(children: [Expanded(child: Text('${e['name']}', style: const TextStyle(fontWeight: FontWeight.w700))), pill(st, st == 'new' ? flame : statusColor(st == 'joined' ? 'paid' : 'pending'))]),
-                  subtitle: Padding(padding: const EdgeInsets.only(top: 4), child: SelectableText([ '${e['phone']}', if (e['sport'] != null) '${e['sport']}', if (e['child_age'] != null) 'age ${e['child_age']}', '${e['created_at']}'.substring(0, 10), if (e['message'] != null) '${e['message']}' ].join('  |  '))),
+                  subtitle: Padding(padding: const EdgeInsets.only(top: 4), child: SelectableText([ '${e['phone']}', if (e['sport'] != null) '${e['sport']}', if (e['child_age'] != null) 'age ${e['child_age']}', istTime(e['created_at']), if (e['message'] != null) '${e['message']}' ].join('  |  '))),
                   isThreeLine: e['message'] != null,
                   trailing: const Icon(Icons.edit_outlined, size: 20),
                   onTap: () async {

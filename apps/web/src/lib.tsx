@@ -66,5 +66,7 @@ export function useApi<T = any>(path: string | null, deps: unknown[] = []) {
 // ---------- formatting ----------
 export const inr = (n: number | null | undefined) => (Math.round(n ?? 0) < 0 ? '-' : '') + '₹' + Math.abs(Math.round(n ?? 0)).toLocaleString('en-IN')
 export const fdate = (d?: string | null) => (d ? new Date(d.length === 10 ? d + 'T00:00:00' : d.replace(' ', 'T') + 'Z').toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '-')
+/** Date and time in the viewer's time zone (server times are UTC). */
+export const ftime = (d?: string | null) => (d ? new Date(d.replace(' ', 'T') + (d.endsWith('Z') ? '' : 'Z')).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '-')
 export const age = (dob?: string | null) => (dob ? Math.floor((Date.now() - new Date(dob).getTime()) / 31557600000) : null)
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')

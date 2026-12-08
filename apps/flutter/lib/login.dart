@@ -229,7 +229,7 @@ class _SignUpState extends State<SignUp> {
       };
       final r = await Api.post('/auth/signup/start', body);
       code.clear();
-      setState(() { otpEmail = r['email'] as String; info = (r['message'] ?? '') as String; });
+      setState(() { otpEmail = r['email'] as String; info = ''; }); // the heading already says where the code went
       startWait((r['resendIn'] ?? 60) as int);
     } catch (e) {
       setState(() => err = e.toString());

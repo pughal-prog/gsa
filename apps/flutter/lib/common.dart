@@ -5,6 +5,20 @@ import 'main.dart';
 
 String inr(num? n) => '₹${(n ?? 0).round().toString().replaceAllMapped(RegExp(r'(\d)(?=(\d\d)+\d$)'), (m) => '${m[1]},')}';
 String s(dynamic v) => (v == null || v.toString().isEmpty) ? '-' : v.toString();
+
+const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/// Server times are UTC ("2026-12-08 12:34:28"); shows them in India time, e.g. "8 Dec 2026, 6:04 PM".
+String istTime(dynamic v, {bool time = true}) {
+  final raw = v?.toString() ?? '';
+  final d = DateTime.tryParse(raw.length == 10 ? '${raw}T00:00:00Z' : '${raw.replaceFirst(' ', 'T')}${raw.endsWith('Z') ? '' : 'Z'}');
+  if (d == null) return s(v);
+  final t = raw.length == 10 ? d : d.add(const Duration(hours: 5, minutes: 30));
+  final date = '${t.day} ${_months[t.month - 1]} ${t.year}';
+  if (!time || raw.length == 10) return date;
+  final h = t.hour % 12 == 0 ? 12 : t.hour % 12;
+  return '$date, $h:${t.minute.toString().padLeft(2, '0')} ${t.hour < 12 ? 'AM' : 'PM'}';
+}
 List L(dynamic v) => v is List ? v : const [];
 Map M(dynamic v) => v is Map ? v : const {};
 void toast(BuildContext c, String m) => ScaffoldMessenger.of(c).showSnackBar(SnackBar(content: Text(m)));
