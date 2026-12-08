@@ -110,7 +110,7 @@ auth.post('/signup/verify', async (c) => {
   await run(c.env.DB, 'DELETE FROM signup_otps WHERE email = ?', email)
   const err = await createPending(c, { ...JSON.parse(row.payload), email_verified: true })
   if (err) return c.json({ error: err }, 400)
-  return c.json({ pending: true, message: 'Email verified and registration received. The academy will approve your account soon.' }, 201)
+  return c.json({ pending: true, message: 'Your email is verified and your registration is received.' }, 201)
 })
 
 /** Old one-step sign-up, used by app versions before email codes. Sign-up now needs a verified email. */

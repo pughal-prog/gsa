@@ -65,7 +65,12 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
     if (!GOOGLE_ID) return
     const init = () => {
       window.google?.accounts.id.initialize({ client_id: GOOGLE_ID, callback: (r: { credential: string }) => googleCallback(r.credential) })
-      if (gbtn.current) { gbtn.current.innerHTML = ''; window.google?.accounts.id.renderButton(gbtn.current, { theme: 'outline', size: 'large', width: 340, text: live.current.tab === 'signin' ? 'signin_with' : 'signup_with', shape: 'pill' }) }
+      if (gbtn.current) {
+        gbtn.current.innerHTML = ''
+        // fit the card on small phones (Google allows 200 to 400 px); a fixed 340 px pushed the card off screen
+        const w = Math.round(Math.min(340, Math.max(200, gbtn.current.clientWidth || 340)))
+        window.google?.accounts.id.renderButton(gbtn.current, { theme: 'outline', size: 'large', width: w, text: live.current.tab === 'signin' ? 'signin_with' : 'signup_with', shape: 'pill' })
+      }
     }
     if (window.google) { init(); return }
     const s = document.createElement('script')
@@ -88,7 +93,7 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
     try {
       const body: any = Object.fromEntries(f.entries()); delete body.again; body.role = role
       const r = await api('/auth/signup/start', { body })
-      setOtp({ email: r.email, body }); setCode(''); setWait(r.resendIn ?? 60); setInfo(r.message ?? '')
+      setOtp({ email: r.email, body }); setCode(''); setWait(r.resendIn ?? 60); setInfo('') // the heading already says where the code went
     } catch (er: any) { setErr(er.message) } finally { setBusy(false) }
   }
   const verify = async (e: FormEvent<HTMLFormElement>) => {
@@ -127,7 +132,7 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
         </div>
       </aside>
 
-      <main className="relative flex min-h-[100svh] items-start justify-center px-4 pb-28 pt-3 sm:items-center sm:p-10">
+      <main className="relative flex min-h-[100svh] min-w-0 items-start justify-center px-4 pb-28 pt-3 sm:items-center sm:p-10">
         <div className="relative z-10 w-full max-w-md rise">
           <div className="mb-5 flex items-center justify-between lg:hidden"><Link to="/" className="inline-flex w-20 items-center gap-1.5 text-sm font-semibold text-cream/60"><ArrowLeft size={16} /> Website</Link><Link to="/" className="lx-logo"><img src="/logo.png" alt="" /><span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-cream/55">Academy</span></span></Link><span className="w-20" aria-hidden /></div>
           <div className="rounded-3xl border border-line bg-white p-5 text-ink shadow-[0_40px_120px_-40px_rgba(45,91,255,.5)] sm:p-9">
@@ -207,7 +212,7 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
 
                 <div className={cx(otp && tab === 'signup' && 'hidden')}>
                 <div className="my-5 flex items-center gap-3 text-xs text-mute"><span className="h-px flex-1 bg-line" />or<span className="h-px flex-1 bg-line" /></div>
-                {GOOGLE_ID ? <div ref={gbtn} className="flex min-h-11 justify-center" /> : (
+                {GOOGLE_ID ? <div ref={gbtn} className="flex min-h-11 w-full justify-center overflow-hidden" /> : (
                   <button type="button" onClick={googleFallback} className="flex w-full items-center justify-center gap-3 rounded-full border border-line bg-surface py-3 text-sm font-semibold text-ink/80 hover:border-ink/25">
                     <GoogleG /> {tab === 'signin' ? 'Sign in with Google' : 'Sign up with Google'}
                   </button>
