@@ -1,0 +1,43 @@
+{
+ "students": [
+  {
+   "id": 1,
+   "admission_no": "GSA-S-0001",
+   "name": "Aarav Kumar",
+   "dob": "2008-01-10",
+   "photo_key": null,
+   "parent_name": null,
+   "parent_phone": null,
+   "status": "active",
+   "joined_on": "2024-01-05",
+   "sports": "Fencing, Physical Fitness",
+   "pending_fees": 2000
+  },
+  {
+   "id": 11,
+   "admission_no": "GSA-S-0011",
+   "name": "Arnav Gupta",
+   "dob": "2012-02-11",
+   "photo_key": null,
+   "parent_name": null,
+   "parent_phone": null,
+   "status": "active",
+   "joined_on": "2024-02-05",
+   "sports": "Fencing",
+   "pending_fees": 0
+  },
+  {
+   "id": 6,
+   "admission_no": "GSA-S-0006",
+   "name": "Ishita Das",
+   "dob": "2013-06-15",
+   "photo_key": null,
+   "parent_name": null,
+   "parent_phone": null,
+   "status": "active",
+   "joined_on": "2024-06-05",
+   "sports": "Fencing",
+   "pending_fees": 0
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "date": "2026-12-08",
+ "attendance": [
+  {
+   "student_id": 1,
+   "name": "Aarav Kumar",
+   "admission_no": "GSA-S-0001",
+   "batch_time": "16:00",
+   "check_in": "18:03",
+   "status": "late",
+   "source": "face-manual"
+  },
+  {
+   "student_id": 9,
+   "name": "Aditya Rao",
+   "admission_no": "GSA-S-0009",
+   "batch_time": "16:00",
+   "check_in": "18:03",
+   "status": "late",
+   "source": "face"
+  },
+  {
+   "student_id": 4,
+   "name": "Ananya Reddy",
+   "admission_no": "GSA-S-0004",
+   "batch_time": "17:00",
+   "check_in": "09:04",
+   "status": "present",
+   "source": "face-manual"
+  },
+  {
+   "student_id": 11,
+   "name": "Arnav Gupta",
+   "admission_no": "GSA-S-0011",
+   "batch_time": "16:00",
+   "check_in": null,
+   "status": "pending",
+   "source": null
+  },
+  {
+   "student_id": 2,
+   "name": "Diya Sharma",
+   "admission_no": "GSA-S-0002",
+   "batch_time": "17:00",
+   "check_in": null,
+   "status": "pending",
+   "source": null
+  },
+  {
+   "student_id": 6,
+   "name": "Ishita Das",
+   "admission_no": "GSA-S-0006",
+   "batch_time": "17:00",
+   "check_in": null,
+   "status": "pending",
+   "source": null
+  },
+  {
+   "student_id": 7,
+   "name": "Kabir Singh",
+   "admission_no": "GSA-S-0007",
+   "batch_time": "16:00",
+   "check_in": null,
+   "status": "pending",
+   "source": null
+  },
+  {
+   "student_id": 8,
+   "name": "Meera Pillai",
+   "admission_no": "GSA-S-0008",
+   "batch_time": "17:00",
+   "check_in": null,
+   "status": "pending",
+   "source": null
+  },
+  {
+   "student_id": 3,
+   "name": "Rohan Iyer",
+   "admission_no": "GSA-S-0003",
+   "batch_time": "16:00",
+   "check_in": null,
+   "status": "pending",
+   "source": null
+  },
+  {
+   "student_id": 10,
+   "name": "Sneha Joseph",
+   "admission_no": "GSA-S-0010",
+   "batch_time": "17:00",
+   "check_in": null,
+   "status": "pending",
+   "source": null
+  },
+  {
+   "student_id": 12,
+   "name": "Tara Krishnan",
+   "admission_no": "GSA-S-0012",
+   "batch_time": "17:00",
+   "check_in": null,
+   "status": "pending",
+   "source": null
+  },
+  {
+   "student_id": 13,
+   "name": "Test Parent Child",
+   "admission_no": "GSA-S-0013",
+   "batch_time": "17:00",
+   "check_in": null,
+   "status": "pending",
+   "source": null
+  },
+  {
+   "student_id": 5,
+   "name": "Vihaan Nair",
+   "admission_no": "GSA-S-0005",
+   "batch_time": "16:00",
+   "check_in": null,
+   "status": "pending",
+   "source": null
+  }
+ ]
+}

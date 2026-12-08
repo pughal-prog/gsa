@@ -1,0 +1,40 @@
+name: App screenshots
+
+# Renders the main app's screens with recorded API answers (apps/flutter/test/screens_test.dart)
+# and publishes the pictures to the "ui-screens" branch, so the design can be reviewed without a phone.
+on:
+  push:
+    branches: [main]
+    paths: ['apps/flutter/lib/**', 'apps/flutter/test/**', '.github/workflows/app-screens.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.24.5', channel: stable, cache: true }
+      - run: flutter pub get
+      - name: Render screens
+        run: flutter test --update-goldens test/screens_test.dart 2>&1 | tee screens.log
+        continue-on-error: true
+      - name: Publish pictures to the ui-screens branch
+        working-directory: .
+        run: |
+          mkdir -p /tmp/out && cp apps/flutter/test/goldens/*.png /tmp/out/ 2>/dev/null || true
+          cp apps/flutter/screens.log /tmp/out/screens.log
+          cd /tmp/out
+          git init -q -b ui-screens
+          git config user.name "pughal-prog"
+          git config user.email "211110612+pughal-prog@users.noreply.github.com"
+          printf '# App screenshots\n\nCommit %s, rendered by the App screenshots workflow.\n\n' "$GITHUB_SHA" > README.md
+          for f in *.png; do [ -f "$f" ] && printf '## %s\n![%s](%s)\n\n' "$f" "$f" "$f" >> README.md; done
+          git add -A && git commit -q -m "App screenshots for $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ui-screens

@@ -1,0 +1,16 @@
+{
+ "signups": [
+  {
+   "user_id": 112,
+   "role": "student",
+   "name": "Test Parent Child",
+   "email": "newkid@example.com",
+   "created_at": "2026-12-08 12:35:56",
+   "signup_note": null,
+   "phone": "9000000001",
+   "dob": "2014-05-05",
+   "parent_name": "Test Parent",
+   "admission_no": "GSA-S-0013"
+  }
+ ]
+}

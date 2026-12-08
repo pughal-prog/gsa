@@ -1,0 +1,39 @@
+{
+ "notifications": [
+  {
+   "id": 3,
+   "type": "enquiry",
+   "title": "New trial class request",
+   "body": "Ravi (9876543210) wants Fencing, age 10. Open Trial enquiries.",
+   "status": "sent",
+   "created_at": "2026-12-08 12:35:56",
+   "batch": null,
+   "recipients": 1,
+   "student": null
+  },
+  {
+   "id": 2,
+   "type": "late",
+   "title": "Late arrival",
+   "body": "Aarav Kumar arrived late at Global Sports Academy at 6:03 PM (batch time 4:00 PM).",
+   "status": "stored",
+   "created_at": "2026-12-08 12:34:28",
+   "batch": null,
+   "recipients": 1,
+   "student": "Aarav Kumar"
+  },
+  {
+   "id": 1,
+   "type": "late",
+   "title": "Late arrival",
+   "body": "Aditya Rao arrived late at Global Sports Academy at 6:03 PM (batch time 4:00 PM).",
+   "status": "stored",
+   "created_at": "2026-12-08 12:34:28",
+   "batch": null,
+   "recipients": 1,
+   "student": "Aditya Rao"
+  }
+ ],
+ "unread": 3,
+ "seenId": 0
+}

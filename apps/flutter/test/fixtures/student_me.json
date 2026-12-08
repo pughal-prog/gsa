@@ -1,0 +1,10 @@
+{
+ "user": {
+  "uid": 100,
+  "role": "student",
+  "name": "Aarav Kumar",
+  "refId": 1,
+  "perms": [],
+  "mustChange": false
+ }
+}

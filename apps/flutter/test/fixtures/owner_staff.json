@@ -1,0 +1,56 @@
+{
+ "staff": [
+  {
+   "id": 1,
+   "name": "Arjun Menon",
+   "dob": "1980-03-10",
+   "phone": "9840000000",
+   "photo_key": null,
+   "experience_years": 8,
+   "category": "National referee",
+   "major_domain": "Fencing",
+   "permissions": "[\"students.view\",\"attendance.mark\",\"achievements.edit\",\"fees.view\"]",
+   "sport": "Fencing",
+   "students": 3
+  },
+  {
+   "id": 2,
+   "name": "Divya Raman",
+   "dob": "1981-04-11",
+   "phone": "9840000011",
+   "photo_key": null,
+   "experience_years": 6,
+   "category": "State coach",
+   "major_domain": "Table Tennis",
+   "permissions": "[\"students.view\",\"attendance.mark\",\"achievements.edit\",\"fees.view\"]",
+   "sport": "Table Tennis",
+   "students": 5
+  },
+  {
+   "id": 3,
+   "name": "Karthik Subbu",
+   "dob": "1982-05-12",
+   "phone": "9840000022",
+   "photo_key": null,
+   "experience_years": 10,
+   "category": "FIDE instructor",
+   "major_domain": "Chess",
+   "permissions": "[\"students.view\",\"attendance.mark\",\"achievements.edit\",\"fees.view\"]",
+   "sport": "Chess",
+   "students": 2
+  },
+  {
+   "id": 4,
+   "name": "Meena Iyer",
+   "dob": "1983-06-13",
+   "phone": "9840000033",
+   "photo_key": null,
+   "experience_years": 5,
+   "category": "Certified trainer",
+   "major_domain": "Physical Fitness",
+   "permissions": "[\"students.view\",\"students.viewAll\",\"attendance.mark\",\"achievements.edit\",\"fees.view\",\"equipment.view\"]",
+   "sport": "Physical Fitness",
+   "students": 5
+  }
+ ]
+}

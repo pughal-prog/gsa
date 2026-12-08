@@ -1,0 +1,29 @@
+{
+ "sports": [
+  {
+   "id": 3,
+   "name": "Carrom",
+   "kind": "indoor"
+  },
+  {
+   "id": 4,
+   "name": "Chess",
+   "kind": "indoor"
+  },
+  {
+   "id": 1,
+   "name": "Fencing",
+   "kind": "indoor"
+  },
+  {
+   "id": 5,
+   "name": "Physical Fitness",
+   "kind": "indoor"
+  },
+  {
+   "id": 2,
+   "name": "Table Tennis",
+   "kind": "indoor"
+  }
+ ]
+}

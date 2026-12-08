@@ -1,0 +1,10 @@
+{
+ "user": {
+  "uid": 1,
+  "role": "owner",
+  "name": "Academy Owner",
+  "refId": null,
+  "perms": [],
+  "mustChange": false
+ }
+}

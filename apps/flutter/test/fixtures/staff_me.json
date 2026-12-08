@@ -1,0 +1,15 @@
+{
+ "user": {
+  "uid": 10,
+  "role": "staff",
+  "name": "Arjun Menon",
+  "refId": 1,
+  "perms": [
+   "students.view",
+   "attendance.mark",
+   "achievements.edit",
+   "fees.view"
+  ],
+  "mustChange": false
+ }
+}

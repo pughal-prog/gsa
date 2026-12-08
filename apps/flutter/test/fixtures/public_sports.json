@@ -1,0 +1,24 @@
+{
+ "sports": [
+  {
+   "id": 3,
+   "name": "Carrom"
+  },
+  {
+   "id": 4,
+   "name": "Chess"
+  },
+  {
+   "id": 1,
+   "name": "Fencing"
+  },
+  {
+   "id": 5,
+   "name": "Physical Fitness"
+  },
+  {
+   "id": 2,
+   "name": "Table Tennis"
+  }
+ ]
+}

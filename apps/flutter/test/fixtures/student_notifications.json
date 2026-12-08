@@ -1,0 +1,13 @@
+{
+ "notifications": [
+  {
+   "id": 2,
+   "type": "late",
+   "title": "Late arrival",
+   "body": "Aarav Kumar arrived late at Global Sports Academy at 6:03 PM (batch time 4:00 PM).",
+   "created_at": "2026-12-08 12:34:28"
+  }
+ ],
+ "unread": 1,
+ "seenId": 0
+}

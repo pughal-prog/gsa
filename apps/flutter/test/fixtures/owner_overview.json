@@ -1,0 +1,178 @@
+{
+ "counts": {
+  "students": 13,
+  "staff": 4,
+  "achievements": 6,
+  "matches": 6
+ },
+ "monthly": [
+  {
+   "month": "2026-07",
+   "income": 3500,
+   "expense": 60000
+  },
+  {
+   "month": "2026-08",
+   "income": 7200,
+   "expense": 60000
+  },
+  {
+   "month": "2026-09",
+   "income": 25400,
+   "expense": 60000
+  },
+  {
+   "month": "2026-10",
+   "income": 24100,
+   "expense": 60000
+  },
+  {
+   "month": "2026-11",
+   "income": 26800,
+   "expense": 60000
+  },
+  {
+   "month": "2026-12",
+   "income": 16500,
+   "expense": 60000
+  }
+ ],
+ "bySource": [
+  {
+   "type": "cash_prize",
+   "status": "received",
+   "total": 14000
+  },
+  {
+   "type": "entry_fee",
+   "status": "received",
+   "total": 16500
+  },
+  {
+   "type": "other",
+   "status": "pending",
+   "total": 8000
+  },
+  {
+   "type": "student_fee",
+   "status": "received",
+   "total": 73000
+  }
+ ],
+ "pendingFees": {
+  "total": 5000,
+  "n": 3,
+  "overdue": 0
+ },
+ "bySport": [
+  {
+   "sport": "Physical Fitness",
+   "students": 5
+  },
+  {
+   "sport": "Fencing",
+   "students": 3
+  },
+  {
+   "sport": "Table Tennis",
+   "students": 3
+  },
+  {
+   "sport": "Carrom",
+   "students": 2
+  },
+  {
+   "sport": "Chess",
+   "students": 2
+  }
+ ],
+ "academic": [
+  {
+   "period": "2025-26 Term 1",
+   "avg": 78.5
+  },
+  {
+   "period": "2025-26 Term 2",
+   "avg": 80.5
+  }
+ ],
+ "attendance": {
+  "present": 49,
+  "late": 16,
+  "absent": 10
+ },
+ "lowStock": [
+  {
+   "id": 8,
+   "name": "Resistance bands",
+   "qty": 1,
+   "reorder_level": 3
+  },
+  {
+   "id": 2,
+   "name": "Fencing mask",
+   "qty": 2,
+   "reorder_level": 3
+  }
+ ],
+ "recent": [
+  {
+   "title": "Tamil Nadu State Fencing Championship",
+   "level": "State",
+   "position": "Gold",
+   "event_date": "2026-11-18",
+   "student": "Aarav Kumar"
+  },
+  {
+   "title": "District Chess Open U-13",
+   "level": "District",
+   "position": "Runner-up",
+   "event_date": "2026-10-24",
+   "student": "Rohan Iyer"
+  },
+  {
+   "title": "Chennai District TT Championship",
+   "level": "District",
+   "position": "Winner",
+   "event_date": "2026-09-29",
+   "student": "Diya Sharma"
+  },
+  {
+   "title": "Inter-school Fitness Challenge",
+   "level": "District",
+   "position": "Third",
+   "event_date": "2026-09-04",
+   "student": "Vihaan Nair"
+  },
+  {
+   "title": "South Zone Fencing",
+   "level": "Zonal",
+   "position": "Silver",
+   "event_date": "2026-08-10",
+   "student": "Ishita Das"
+  },
+  {
+   "title": "State Carrom Meet",
+   "level": "State",
+   "position": "Semi-finalist",
+   "event_date": "2026-07-16",
+   "student": "Ananya Reddy"
+  }
+ ],
+ "expensesByCat": [
+  {
+   "category": "Staff salaries",
+   "total": 252000
+  },
+  {
+   "category": "Rent and utilities",
+   "total": 108000
+  }
+ ],
+ "thisMonth": {
+  "month": "2026-12",
+  "income": 16500,
+  "expense": 60000
+ },
+ "today": "2026-12-08"
+}

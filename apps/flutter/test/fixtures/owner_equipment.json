@@ -1,0 +1,92 @@
+{
+ "equipment": [
+  {
+   "id": 7,
+   "name": "Carrom striker set",
+   "sport_id": 3,
+   "qty": 12,
+   "reorder_level": 4,
+   "cost_price": 250,
+   "sale_price": 350,
+   "category": null,
+   "sport": "Carrom"
+  },
+  {
+   "id": 6,
+   "name": "Chess clock (digital)",
+   "sport_id": 4,
+   "qty": 5,
+   "reorder_level": 2,
+   "cost_price": 1400,
+   "sale_price": 1900,
+   "category": null,
+   "sport": "Chess"
+  },
+  {
+   "id": 1,
+   "name": "Epee blade",
+   "sport_id": 1,
+   "qty": 9,
+   "reorder_level": 3,
+   "cost_price": 1800,
+   "sale_price": 2400,
+   "category": null,
+   "sport": "Fencing"
+  },
+  {
+   "id": 3,
+   "name": "Fencing jacket",
+   "sport_id": 1,
+   "qty": 6,
+   "reorder_level": 3,
+   "cost_price": 2800,
+   "sale_price": 3600,
+   "category": null,
+   "sport": "Fencing"
+  },
+  {
+   "id": 2,
+   "name": "Fencing mask",
+   "sport_id": 1,
+   "qty": 2,
+   "reorder_level": 3,
+   "cost_price": 3500,
+   "sale_price": 4500,
+   "category": null,
+   "sport": "Fencing"
+  },
+  {
+   "id": 8,
+   "name": "Resistance bands",
+   "sport_id": 5,
+   "qty": 1,
+   "reorder_level": 3,
+   "cost_price": 400,
+   "sale_price": 600,
+   "category": null,
+   "sport": "Physical Fitness"
+  },
+  {
+   "id": 5,
+   "name": "TT balls (box of 6)",
+   "sport_id": 2,
+   "qty": 40,
+   "reorder_level": 10,
+   "cost_price": 150,
+   "sale_price": 220,
+   "category": null,
+   "sport": "Table Tennis"
+  },
+  {
+   "id": 4,
+   "name": "TT bat (pro)",
+   "sport_id": 2,
+   "qty": 14,
+   "reorder_level": 4,
+   "cost_price": 1200,
+   "sale_price": 1700,
+   "category": null,
+   "sport": "Table Tennis"
+  }
+ ]
+}

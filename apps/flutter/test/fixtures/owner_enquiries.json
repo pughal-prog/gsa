@@ -1,0 +1,15 @@
+{
+ "enquiries": [
+  {
+   "id": 1,
+   "name": "Ravi",
+   "phone": "9876543210",
+   "sport_id": 1,
+   "child_age": "10",
+   "message": null,
+   "status": "new",
+   "created_at": "2026-12-08 12:35:56",
+   "sport": "Fencing"
+  }
+ ]
+}

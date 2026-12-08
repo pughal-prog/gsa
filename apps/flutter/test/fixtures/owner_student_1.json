@@ -1,0 +1,219 @@
+{
+ "feePlans": [],
+ "medical": null,
+ "canSeeMedical": true,
+ "student": {
+  "id": 1,
+  "user_id": 100,
+  "admission_no": "GSA-S-0001",
+  "name": "Aarav Kumar",
+  "dob": "2008-01-10",
+  "birthplace": "Chennai",
+  "identification_mark": "Mole on left forearm",
+  "address": "12, Anna Nagar, Chennai 600040",
+  "photo_key": null,
+  "parent_name": "Suresh Kumar",
+  "parent_phone": "+91 90000 00000",
+  "parent_email": "parent1@example.com",
+  "parent_occupation": "Engineer",
+  "joined_on": "2024-01-05",
+  "school": "DAV Matriculation",
+  "college": null,
+  "academic_year": "Class 5",
+  "studying": "Grade 5",
+  "remarks": "Disciplined and punctual",
+  "biometric_id": "1001",
+  "batch_time": "16:00",
+  "status": "active"
+ },
+ "enrollments": [
+  {
+   "id": 1,
+   "student_id": 1,
+   "sport_id": 1,
+   "staff_id": 1,
+   "level": "Beginner",
+   "category": "Sub-Junior",
+   "sport_meta": "{\"weapon\":\"Epee\"}",
+   "joined_on": "2024-01-05",
+   "active": 1,
+   "sport": "Fencing",
+   "staff_name": "Arjun Menon"
+  },
+  {
+   "id": 2,
+   "student_id": 1,
+   "sport_id": 5,
+   "staff_id": 4,
+   "level": "Beginner",
+   "category": "Fitness",
+   "sport_meta": null,
+   "joined_on": "2025-01-10",
+   "active": 1,
+   "sport": "Physical Fitness",
+   "staff_name": "Meena Iyer"
+  }
+ ],
+ "achievements": [
+  {
+   "id": 1,
+   "student_id": 1,
+   "sport_id": 1,
+   "title": "Tamil Nadu State Fencing Championship",
+   "level": "State",
+   "position": "Gold",
+   "event_date": "2026-11-18",
+   "cash_prize": 5000,
+   "photo_key": null,
+   "age_category": null,
+   "sport": "Fencing"
+  }
+ ],
+ "matches": [
+  {
+   "id": 1,
+   "student_id": 1,
+   "sport_id": 1,
+   "event": "Tamil Nadu State Fencing Championship",
+   "category": "State",
+   "event_date": "2026-11-18",
+   "result": "Gold",
+   "photo_key": null,
+   "age_category": null,
+   "sport": "Fencing"
+  }
+ ],
+ "academic": [
+  {
+   "id": 1,
+   "student_id": 1,
+   "term": "Term 1",
+   "year": "2025-26",
+   "percentage": 70,
+   "notes": null
+  },
+  {
+   "id": 2,
+   "student_id": 1,
+   "term": "Term 2",
+   "year": "2025-26",
+   "percentage": 73,
+   "notes": null
+  }
+ ],
+ "media": [],
+ "attendance": [
+  {
+   "att_date": "2026-12-08",
+   "check_in": "18:03",
+   "status": "late"
+  },
+  {
+   "att_date": "2026-12-07",
+   "check_in": "16:52",
+   "status": "present"
+  },
+  {
+   "att_date": "2026-12-06",
+   "check_in": "16:52",
+   "status": "present"
+  },
+  {
+   "att_date": "2026-12-05",
+   "check_in": "16:52",
+   "status": "present"
+  },
+  {
+   "att_date": "2026-12-04",
+   "check_in": "16:52",
+   "status": "present"
+  },
+  {
+   "att_date": "2026-12-03",
+   "check_in": "17:22",
+   "status": "late"
+  },
+  {
+   "att_date": "2026-12-02",
+   "check_in": "16:52",
+   "status": "present"
+  }
+ ],
+ "fees": [
+  {
+   "id": 4,
+   "student_id": 1,
+   "description": "Monthly fee 2026-12",
+   "amount": 2000,
+   "due_date": "2026-12-10",
+   "status": "pending",
+   "paid_on": null,
+   "method": null,
+   "razorpay_order_id": null,
+   "razorpay_payment_id": null,
+   "reminder_sent_on": null,
+   "created_at": "2026-12-08 12:33:46"
+  },
+  {
+   "id": 3,
+   "student_id": 1,
+   "description": "Monthly fee 2026-11",
+   "amount": 2000,
+   "due_date": "2026-11-10",
+   "status": "paid",
+   "paid_on": "2026-11-08",
+   "method": "upi",
+   "razorpay_order_id": null,
+   "razorpay_payment_id": null,
+   "reminder_sent_on": null,
+   "created_at": "2026-12-08 12:33:46"
+  },
+  {
+   "id": 2,
+   "student_id": 1,
+   "description": "Monthly fee 2026-10",
+   "amount": 2000,
+   "due_date": "2026-10-10",
+   "status": "paid",
+   "paid_on": "2026-10-08",
+   "method": "upi",
+   "razorpay_order_id": null,
+   "razorpay_payment_id": null,
+   "reminder_sent_on": null,
+   "created_at": "2026-12-08 12:33:46"
+  },
+  {
+   "id": 1,
+   "student_id": 1,
+   "description": "Monthly fee 2026-09",
+   "amount": 2000,
+   "due_date": "2026-09-10",
+   "status": "paid",
+   "paid_on": "2026-09-08",
+   "method": "upi",
+   "razorpay_order_id": null,
+   "razorpay_payment_id": null,
+   "reminder_sent_on": null,
+   "created_at": "2026-12-08 12:33:46"
+  }
+ ],
+ "equipment": [
+  {
+   "id": 2,
+   "equipment_id": 2,
+   "type": "damage",
+   "qty": 1,
+   "amount": 0,
+   "student_id": 1,
+   "party": null,
+   "txn_date": "2026-11-26",
+   "note": "Mesh torn during practice",
+   "equipment": "Fencing mask"
+  }
+ ],
+ "attendanceSummary": {
+  "present": 5,
+  "late": 2,
+  "absent": 0
+ }
+}

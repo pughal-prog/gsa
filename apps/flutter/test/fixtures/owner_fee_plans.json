@@ -1,0 +1,49 @@
+{
+ "plans": [
+  {
+   "id": 3,
+   "sport_id": 3,
+   "name": "Monthly coaching",
+   "amount": 1200,
+   "period": "monthly",
+   "active": 1,
+   "sport": "Carrom"
+  },
+  {
+   "id": 4,
+   "sport_id": 4,
+   "name": "Monthly coaching",
+   "amount": 1500,
+   "period": "monthly",
+   "active": 1,
+   "sport": "Chess"
+  },
+  {
+   "id": 1,
+   "sport_id": 1,
+   "name": "Monthly coaching",
+   "amount": 2000,
+   "period": "monthly",
+   "active": 1,
+   "sport": "Fencing"
+  },
+  {
+   "id": 5,
+   "sport_id": 5,
+   "name": "Monthly coaching",
+   "amount": 1000,
+   "period": "monthly",
+   "active": 1,
+   "sport": "Physical Fitness"
+  },
+  {
+   "id": 2,
+   "sport_id": 2,
+   "name": "Monthly coaching",
+   "amount": 1500,
+   "period": "monthly",
+   "active": 1,
+   "sport": "Table Tennis"
+  }
+ ]
+}
