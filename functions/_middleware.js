@@ -9,5 +9,13 @@ export const onRequest = async ({ request, next }) => {
     url.port = ''
     return Response.redirect(url.toString(), 301)
   }
+  // One address only: www.globalsportsacademy.in goes to globalsportsacademy.in so Google
+  // indexes a single host and shows one site name ("Global Sports Academy").
+  if (url.hostname === 'www.globalsportsacademy.in') {
+    url.protocol = 'https:'
+    url.hostname = 'globalsportsacademy.in'
+    url.port = ''
+    return Response.redirect(url.toString(), 301)
+  }
   return next()
 }
