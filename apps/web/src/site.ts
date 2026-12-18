@@ -4,7 +4,7 @@ export const SITE = {
   phone: '9042999507',
   phoneIntl: '919042999507',
   addressLines: ['Nochipattiyar Thottam, Mudhalaipatti', 'Namakkal'],
-  pincode: '', // TODO: add the PIN code, e.g. '637001'
+  pincode: '637003',
   domain: 'globalsportsacademy.in',
 }
 export const fullAddress = () => [...SITE.addressLines, SITE.pincode].filter(Boolean).join(', ')
