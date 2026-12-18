@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="Global Sports Academy: indoor sports training in fencing, table tennis, carrom, chess, archery and physical fitness." />
+    <meta name="description" content="Global Sports Academy in Namakkal, Tamil Nadu: indoor sports training in fencing, table tennis, carrom, chess, archery and physical fitness. Book a trial class on 9042999507." />
+    <link rel="canonical" href="https://globalsportsacademy.in/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="application-name" content="Global Sports Academy" />
     <meta property="og:site_name" content="Global Sports Academy" />
     <meta property="og:type" content="website" />
@@ -15,19 +17,46 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Global Sports Academy",
-        "alternateName": ["GSA", "Global Sports Academy Namakkal"],
-        "url": "https://globalsportsacademy.in/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://globalsportsacademy.in/#website",
+            "name": "Global Sports Academy",
+            "alternateName": ["GSA", "Global Sports Academy Namakkal"],
+            "url": "https://globalsportsacademy.in/",
+            "publisher": { "@id": "https://globalsportsacademy.in/#academy" }
+          },
+          {
+            "@type": "SportsActivityLocation",
+            "@id": "https://globalsportsacademy.in/#academy",
+            "name": "Global Sports Academy",
+            "url": "https://globalsportsacademy.in/",
+            "logo": "https://globalsportsacademy.in/logo.png",
+            "image": "https://globalsportsacademy.in/logo.png",
+            "description": "Indoor sports academy in Namakkal offering fencing, table tennis, carrom, chess, archery and physical fitness training.",
+            "telephone": "+91 9042999507",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Nochipattiyar Thottam, Mudhalaipatti",
+              "addressLocality": "Namakkal",
+              "addressRegion": "Tamil Nadu",
+              "addressCountry": "IN"
+            }
+          }
+        ]
       }
     </script>
     <link rel="icon" type="image/png" href="/icon.png" />
     <link rel="preload" href="/fonts/BigShouldersDisplay-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Geist-var.woff2" as="font" type="font/woff2" crossorigin />
-    <title>Global Sports Academy</title>
+    <title>Global Sports Academy | Fencing and Indoor Sports Training in Namakkal</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Global Sports Academy, Namakkal</h1>
+      <p>Indoor sports training in fencing, table tennis, carrom, chess, archery and physical fitness. Nochipattiyar Thottam, Mudhalaipatti, Namakkal, Tamil Nadu. Call 9042999507 to book a trial class.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

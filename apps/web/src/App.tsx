@@ -22,6 +22,7 @@ import SiteContent from './pages/SiteContent'
 import Enquiries from './pages/Enquiries'
 import FaceAttendance from './pages/FaceAttendance'
 import ChatWidget from './components/ChatWidget'
+import Seo from './Seo'
 import { Toaster } from './components/fx'
 import NotifBell from './components/Bell'
 import { PhoneChrome } from './components/phoneShell'
@@ -142,6 +143,7 @@ export default function App() {
   return (
     <>
     <Toaster />
+    <Seo />
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<><Login /><ChatWidget /></>} />
