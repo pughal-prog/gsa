@@ -6,7 +6,7 @@ export type User = { id: number; name: string; role: Role; username?: string; mu
 export type Me = { uid: number; role: Role; name: string; refId: number | null; perms: string[]; mustChange?: boolean }
 
 const TOKEN_KEY = 'gsa_token'
-export const getToken = () => localStorage.getItem(TOKEN_KEY)
+export const getToken = () => (typeof window === 'undefined' ? null : localStorage.getItem(TOKEN_KEY))
 
 export async function api<T = any>(path: string, opts: { method?: string; body?: unknown } = {}): Promise<T> {
   const t = getToken()

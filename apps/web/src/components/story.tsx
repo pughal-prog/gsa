@@ -4,6 +4,7 @@
  * Every chapter has a flat fallback for prefers-reduced-motion, and the pinned ones collapse on phones.
  */
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
@@ -154,7 +155,7 @@ export function PageProgress() {
 }
 
 /* ---------- 1. hero: a photo card opens out to fill the screen ---------- */
-export function StoryHero({ img, alt, copy, after }: { img: string; alt: string; copy: ReactNode; after: ReactNode }) {
+export function StoryHero({ img, srcSet, alt, copy, after }: { img: string; srcSet?: string; alt: string; copy: ReactNode; after: ReactNode }) {
   const ref = useRef<HTMLElement>(null)
   const [flat] = useState(reducedMotion)
   useEffect(() => {
@@ -171,7 +172,7 @@ export function StoryHero({ img, alt, copy, after }: { img: string; alt: string;
       <div className="lx-hero-stage" onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`) }}>
         <div className="lx-hero-glow" aria-hidden />
         <div className="lx-hero-spot" aria-hidden />
-        <div className="lx-hero-media"><img src={img} alt={alt} loading="eager" decoding="async" /></div>
+        <div className="lx-hero-media"><img src={img} srcSet={srcSet} sizes="100vw" alt={alt} loading="eager" decoding="async" {...{ fetchpriority: 'high' }} /></div>
         <div className="lx-hero-shade" aria-hidden />
         <div className="lx-hero-copy">{copy}</div>
         {!flat && <div className="lx-hero-after">{after}</div>}
@@ -233,7 +234,7 @@ function SwipeDots({ n, i, go, labels }: { n: number; i: number; go: (k: number)
 }
 
 /* ---------- 3. sports rail: vertical scroll drives a horizontal track ---------- */
-export type RailItem = { name: string; tag: string; text: string; img: string; alt: string; pos?: string }
+export type RailItem = { name: string; tag: string; text: string; img: string; alt: string; pos?: string; href: string }
 
 export function SportsRail({ id, items, intro }: { id?: string; items: RailItem[]; intro: ReactNode }) {
   const ref = useRef<HTMLElement>(null)
@@ -270,13 +271,13 @@ export function SportsRail({ id, items, intro }: { id?: string; items: RailItem[
           {pin && <div className="lx-rail-intro">{intro}</div>}
           {items.map((s, k) => (
             <article key={s.name} className={`lx-rail-card ${(pin ? k === i : k === mi) ? 'on' : ''}`}>
-              <img src={s.img} alt={s.alt} loading={k < 2 ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: s.pos }} />
+              <img src={s.img} alt={s.alt} loading="lazy" decoding="async" style={{ objectPosition: s.pos }} />
               <span className="lx-rail-idx">{pad(k + 1)} <i>/ {pad(n)}</i></span>
               <div className="lx-rail-body">
                 <span className="lx-chip w-fit">{s.tag}</span>
                 <h3 className="lx-display lx-rail-name">{s.name}</h3>
                 <p className="max-w-md text-[15px] leading-relaxed text-cream/80">{s.text}</p>
-                <a href="#trial" className="lx-link">Try a {s.name} class <ArrowRight size={16} /></a>
+                <div className="flex flex-wrap gap-x-6 gap-y-2"><Link to={s.href} className="lx-link">About {s.name} <ArrowRight size={16} /></Link><a href="#trial" className="lx-link">Book a trial</a></div>
               </div>
             </article>
           ))}

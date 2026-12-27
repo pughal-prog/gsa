@@ -61,6 +61,7 @@ export function Intro() {
   })
   const [n, setN] = useState(0)
   const [leaving, setLeaving] = useState(false)
+  useEffect(() => { document.documentElement.classList.remove('gsa-cover') }, [])
   useEffect(() => {
     if (!show) return
     try { sessionStorage.setItem('gsa-intro', '1') } catch { /* private mode */ }

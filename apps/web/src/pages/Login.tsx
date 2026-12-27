@@ -116,7 +116,7 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
     <div className="lx grid min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <aside className="relative hidden flex-col justify-between overflow-hidden p-12 lg:flex">
         <div className="auth-glow" aria-hidden />
-        <Link to="/" className="lx-logo relative z-10 self-start"><img src="/logo.png" alt="" /><span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-cream/55">Academy</span></span></Link>
+        <Link to="/" className="lx-logo relative z-10 self-start"><img src="/logo-sm.webp" width="333" height="240" alt="" /><span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-cream/55">Academy</span></span></Link>
         <div className="relative z-10">
           <p className="lx-kicker"><Scramble text="The academy app" /></p>
           <h2 className="lx-display mt-5 max-w-xl text-[clamp(3rem,5vw,5rem)]">Everything about every athlete, in one place.</h2>
@@ -134,7 +134,7 @@ export default function Login({ initial = 'signin' }: { initial?: Tab }) {
 
       <main className="relative flex min-h-[100svh] min-w-0 items-start justify-center px-4 pb-28 pt-3 sm:items-center sm:p-10">
         <div className="relative z-10 w-full max-w-md rise">
-          <div className="mb-5 flex items-center justify-between lg:hidden"><Link to="/" className="inline-flex w-20 items-center gap-1.5 text-sm font-semibold text-cream/60"><ArrowLeft size={16} /> Website</Link><Link to="/" className="lx-logo"><img src="/logo.png" alt="" /><span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-cream/55">Academy</span></span></Link><span className="w-20" aria-hidden /></div>
+          <div className="mb-5 flex items-center justify-between lg:hidden"><Link to="/" className="inline-flex w-20 items-center gap-1.5 text-sm font-semibold text-cream/60"><ArrowLeft size={16} /> Website</Link><Link to="/" className="lx-logo"><img src="/logo-sm.webp" width="333" height="240" alt="" /><span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-cream/55">Academy</span></span></Link><span className="w-20" aria-hidden /></div>
           <div className="rounded-3xl border border-line bg-white p-5 text-ink shadow-[0_40px_120px_-40px_rgba(45,91,255,.5)] sm:p-9">
             {done ? (
               <div className="py-6 text-center">

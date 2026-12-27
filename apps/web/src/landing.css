@@ -65,7 +65,7 @@
   background: linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,.05) 35%, rgba(10,10,10,.92) 100%); }
 .lx-hero-copy { position: absolute; inset: 0 0 auto 0; padding: calc(var(--head) + 6vh) 1.25rem 0; text-align: center;
   opacity: calc(1 - min(1, var(--p, 0) * 3.2)); transform: translate3d(0, calc(var(--p, 0) * -110px), 0); }
-.lx-hero h1 { font-size: clamp(3.4rem, 8.6vw, 8.8rem); }
+.lx-hero .lx-hero-title { font-size: clamp(3.4rem, 8.6vw, 8.8rem); }
 .lx-hero-after { position: absolute; inset: auto 0 0 0; padding-bottom: 10vh; opacity: var(--b); transform: translate3d(0, calc((1 - var(--b)) * 48px), 0); }
 .lx-hero[data-stage='a'] .lx-hero-after, .lx-hero[data-stage='b'] .lx-hero-copy { pointer-events: none; }
 .lx-hero.is-flat { height: auto; }

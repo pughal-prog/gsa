@@ -4,28 +4,35 @@ import { LayoutDashboard, Users, UserCog, Wallet, Receipt, Boxes, CalendarCheck,
 import { useAuth, useApi, can, cx, Role } from './lib'
 import { Logo, Loading } from './components/ui'
 import Landing from './pages/Landing'
-import Login from './pages/Login'
 import Privacy from './pages/Privacy'
-const Overview = lazy(() => import('./pages/Overview'))
-import Students from './pages/Students'
-import StudentDetail, { MyPassport } from './pages/StudentDetail'
-import Staff, { StaffDetail, MyStaffHome } from './pages/Staff'
-import Fees from './pages/Fees'
-import Finance from './pages/Finance'
-import Stock from './pages/Stock'
-import Attendance from './pages/Attendance'
-import Notifications from './pages/Notifications'
-import Help from './pages/Help'
-import ChangePassword from './pages/ChangePassword'
-import Approvals from './pages/Approvals'
-import SiteContent from './pages/SiteContent'
-import Enquiries from './pages/Enquiries'
-import FaceAttendance from './pages/FaceAttendance'
+import SportPage from './pages/SportPage'
 import ChatWidget from './components/ChatWidget'
 import Seo from './Seo'
+import { SPORT_PAGES, sportPath } from './seo-data'
 import { Toaster } from './components/fx'
 import NotifBell from './components/Bell'
 import { PhoneChrome } from './components/phoneShell'
+
+// Loaded only when opened, so visitors to the public website download far less code.
+const Login = lazy(() => import('./pages/Login'))
+const Overview = lazy(() => import('./pages/Overview'))
+const Students = lazy(() => import('./pages/Students'))
+const StudentDetail = lazy(() => import('./pages/StudentDetail'))
+const MyPassport = lazy(() => import('./pages/StudentDetail').then((m) => ({ default: m.MyPassport })))
+const Staff = lazy(() => import('./pages/Staff'))
+const StaffDetail = lazy(() => import('./pages/Staff').then((m) => ({ default: m.StaffDetail })))
+const MyStaffHome = lazy(() => import('./pages/Staff').then((m) => ({ default: m.MyStaffHome })))
+const Fees = lazy(() => import('./pages/Fees'))
+const Finance = lazy(() => import('./pages/Finance'))
+const Stock = lazy(() => import('./pages/Stock'))
+const Attendance = lazy(() => import('./pages/Attendance'))
+const Notifications = lazy(() => import('./pages/Notifications'))
+const Help = lazy(() => import('./pages/Help'))
+const ChangePassword = lazy(() => import('./pages/ChangePassword'))
+const Approvals = lazy(() => import('./pages/Approvals'))
+const SiteContent = lazy(() => import('./pages/SiteContent'))
+const Enquiries = lazy(() => import('./pages/Enquiries'))
+const FaceAttendance = lazy(() => import('./pages/FaceAttendance'))
 
 type Item = { to: string; label: string; icon: any; group: string; show: (me: any) => boolean }
 const NAV: Item[] = [
@@ -123,7 +130,7 @@ function Shell() {
         </header>
         {/* phone: top bar, bottom tabs and the More sheet */}
         <PhoneChrome items={items} home={home} me={me} count={count} logout={logout} />
-        <main key={loc.pathname} className="page-in app-main mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-8"><Outlet /></main>
+        <main key={loc.pathname} className="page-in app-main mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-8"><Suspense fallback={<Loading />}><Outlet /></Suspense></main>
       </div>
     </div>
   )
@@ -144,9 +151,11 @@ export default function App() {
     <>
     <Toaster />
     <Seo />
+    <Suspense fallback={null}>
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<><Login /><ChatWidget /></>} />
+      {SPORT_PAGES.map((s) => <Route key={s.slug} path={sportPath(s.slug)} element={<SportPage slug={s.slug} />} />)}
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/signup" element={<><Login initial="signup" /><ChatWidget /></>} />
       <Route path="/app" element={<Shell />}>
@@ -171,6 +180,7 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </Suspense>
     </>
   )
 }

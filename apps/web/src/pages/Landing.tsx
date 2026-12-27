@@ -1,9 +1,10 @@
-import { useEffect, useState, FormEvent } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, MapPin, Phone, MessageCircle, X, ArrowUpRight, Swords, Dices, Crown, Dumbbell, CircleDot, Target,
-  Bell, ShieldCheck, Receipt, IdCard, Trophy, Star, ChevronDown, Smartphone, CheckCircle2, CalendarCheck, Menu, Plus, Download, UserPlus, BadgeCheck, LineChart,
+  Bell, ShieldCheck, Receipt, IdCard, Trophy, Star, ChevronDown, Smartphone, CalendarCheck, Menu, Plus, Download, UserPlus, BadgeCheck, LineChart,
 } from 'lucide-react'
+import TrialForm from '../components/TrialForm'
 import ChatWidget from '../components/ChatWidget'
 import { useScrolled, useScrollSpy } from '../components/fx'
 import { StoryHero, Statement, SportsRail, StackCards, Pathway, PhoneChapter, DrawnPhone, ScrollWords, Reveal, CountIn, PageProgress, Words, Scramble, reducedMotion, type RailItem } from '../components/story'
@@ -14,6 +15,7 @@ import { Voices } from '../components/voices'
 import { SAMPLES, CREDITS, photo, firstSample } from '../images'
 import { API, useApi, useAuth } from '../lib'
 import { SITE, fullAddress, mapsUrl } from '../site'
+import { SPORT_PAGES, sportByName, sportPath, whereAnswer } from '../seo-data'
 import '../landing.css'
 
 const sports = [
@@ -41,6 +43,7 @@ const features = [
   { icon: CalendarCheck, t: 'Attendance records', d: 'Daily attendance with history, exports to PDF and Excel for the academy.' },
 ]
 const faqs = [
+  ['Where is Global Sports Academy?', whereAnswer],
   ['What age can my child start?', 'Children can begin from the Sub Junior group. Coaches place each student in the right age category and level after a short assessment.'],
   ['Can we try a class before joining?', 'Yes. Send a trial request with the form on this page or call us, and we will confirm a suitable batch.'],
   ['How do I follow my child’s progress?', 'After the owner approves your sign-up, you can see attendance, fees, achievements and announcements in the website or the Android app.'],
@@ -50,47 +53,6 @@ const faqs = [
 const nav: [string, string][] = [['Sports', 'sports'], ['Programmes', 'programmes'], ['Pathway', 'pathway'], ['App', 'app'], ['Gallery', 'gallery'], ['Reviews', 'reviews'], ['Contact', 'contact']]
 const APK_URL = `${API}/public/app/android` // served from the R2 bucket by the API
 const src = (k: string) => `${API}/public/gallery/file/${encodeURIComponent(k)}`
-
-function TrialForm({ compact, sportList }: { compact?: boolean; sportList: { id: number; name: string }[] }) {
-  const [f, setF] = useState({ name: '', phone: '', sport_id: '', child_age: '', message: '', website: '' })
-  const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle')
-  const [err, setErr] = useState('')
-  const set = (k: string, v: string) => setF((x) => ({ ...x, [k]: v }))
-  async function submit(e: FormEvent) {
-    e.preventDefault(); setErr(''); setState('busy')
-    try {
-      const r = await fetch(`${API}/public/enquiry`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, sport_id: f.sport_id ? Number(f.sport_id) : null }) })
-      const d = await r.json().catch(() => ({}))
-      if (!r.ok) throw new Error(d.error || 'Could not send. Please call us.')
-      setState('done')
-    } catch (x: any) { setErr(x.message); setState('idle') }
-  }
-  if (state === 'done') return (
-    <div className="flex flex-col items-center gap-3 py-10 text-center">
-      <CheckCircle2 size={48} className="text-leaf" />
-      <div className="font-display text-2xl font-extrabold">Thank you</div>
-      <p className="text-sm text-mute">We have your request and will call you shortly to confirm a trial batch.</p>
-    </div>
-  )
-  const inp = 'w-full rounded-xl border border-line bg-page px-4 py-3.5 text-sm text-ink outline-none transition placeholder:text-mute focus:border-brand focus:bg-white'
-  return (
-    <form onSubmit={submit} className="space-y-3">
-      <input className="hidden" tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => set('website', e.target.value)} aria-hidden />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block"><span className="sr-only">Your name</span><input required className={inp} placeholder="Your name" value={f.name} onChange={(e) => set('name', e.target.value)} /></label>
-        <label className="block"><span className="sr-only">Phone number</span><input required inputMode="tel" className={inp} placeholder="Phone number" value={f.phone} onChange={(e) => set('phone', e.target.value)} /></label>
-        <label className="block"><span className="sr-only">Sport</span>
-          <select className={inp} value={f.sport_id} onChange={(e) => set('sport_id', e.target.value)}><option value="">Choose a sport</option>{sportList.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
-        <label className="block"><span className="sr-only">Child age</span><input className={inp} placeholder="Child’s age" value={f.child_age} onChange={(e) => set('child_age', e.target.value)} /></label>
-      </div>
-      {!compact && <textarea className={inp} rows={3} placeholder="Anything we should know? (optional)" value={f.message} onChange={(e) => set('message', e.target.value)} />}
-      {err && <p key={err} className="shake text-sm font-medium text-danger" role="alert">{err}</p>}
-      <button disabled={state === 'busy'} className="lx-btn lx-btn-primary w-full !py-4 disabled:opacity-60">
-        {state === 'busy' ? 'Sending...' : 'Request a trial class'} <ArrowRight size={18} />
-      </button>
-    </form>
-  )
-}
 
 function BackToTop() {
   const [show, setShow] = useState(false)
@@ -135,7 +97,7 @@ export default function Landing() {
   const rail: RailItem[] = sports.map((s) => {
     const mine = photos.find((p) => p.sport === s.name)
     const fb = firstSample(s.name)
-    return { name: s.name, tag: s.tag, text: s.text, img: mine ? src(mine.key) : photo(fb.id, 1600), alt: mine?.caption || fb.alt, pos: mine ? undefined : fb.pos }
+    return { name: s.name, tag: s.tag, text: s.text, img: mine ? src(mine.key) : photo(fb.id, 1200), href: sportPath(sportByName(s.name)!.slug), alt: mine?.caption || fb.alt, pos: mine ? undefined : fb.pos }
   })
 
 
@@ -150,7 +112,7 @@ export default function Landing() {
       <header className={`lx-head ${scrolled ? 'is-scrolled' : ''} ${menu ? 'is-open' : ''}`}>
         <div className="lx-wrap lx-head-in">
           <Link to="/" className="lx-logo" aria-label="Global Sports Academy home">
-            <img src="/logo.png" alt="" />
+            <img src="/logo-sm.webp" width="333" height="240" alt="" />
             <span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-cream/55">Academy</span></span>
           </Link>
           <nav className="lx-nav hidden items-center gap-7 lg:flex" aria-label="Chapters">
@@ -187,12 +149,13 @@ export default function Landing() {
 
       {/* 1. hero */}
       <StoryHero
-        img={photo(SAMPLES[0].id, 2000, 75)}
+        img={photo(SAMPLES[0].id, 1600, 70)}
+        srcSet={[640, 1000, 1600, 2000].map((w) => `${photo(SAMPLES[0].id, w, 70)} ${w}w`).join(', ')}
         alt={SAMPLES[0].alt}
         copy={<>
-          <p className="lx-kicker justify-center"><Scramble text="Admissions open, Namakkal" /></p>
-          <h1 className="lx-display mt-5" aria-label="Train. Compete. Win."><Words lines={['Train. Compete. Win.']} hot={['Win.']} delay={firstVisit ? 1500 : 120} /></h1>
-          <p className="lx-lead mx-auto mt-5 max-w-xl">An indoor sports academy with six sports, certified coaching for every age category, and an app that keeps parents in the loop.</p>
+          <h1 className="lx-kicker justify-center !font-sans">Indoor sports academy in Namakkal</h1>
+          <p className="lx-display lx-hero-title mt-5"><Words lines={['Train. Compete. Win.']} hot={['Win.']} delay={firstVisit ? 1500 : 120} /></p>
+          <p className="lx-lead mx-auto mt-5 max-w-xl">Six sports, certified coaching for every age category, and an app that keeps parents in the loop.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Magnet><a href="#trial" className="lx-btn lx-btn-primary">Book a trial class <ArrowRight size={18} /></a></Magnet>
             <Magnet><a href={`tel:+${SITE.phoneIntl}`} className="lx-btn lx-btn-ghost"><Phone size={17} /><span className="hidden sm:inline">{SITE.phone}</span><span className="sm:hidden">Call</span></a></Magnet>
@@ -405,8 +368,12 @@ export default function Landing() {
       </section>
 
       <footer className="border-t border-cream/10">
+        <div className="lx-wrap grid gap-8 pt-10 text-sm sm:grid-cols-[1fr_2fr]">
+          <address className="not-italic leading-relaxed text-cream/60"><b className="text-cream">{SITE.name}</b><br />{SITE.addressLines[0]}<br />{SITE.addressLines[1]} {SITE.pincode}, Tamil Nadu<br /><a href={`tel:+${SITE.phoneIntl}`} className="font-semibold text-cream">{SITE.phone}</a></address>
+          <nav aria-label="Sports" className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">{SPORT_PAGES.map((x) => <Link key={x.slug} to={sportPath(x.slug)} className="text-cream/60 hover:text-cream">{x.heading}</Link>)}</nav>
+        </div>
         <div className="lx-wrap flex flex-wrap items-center justify-between gap-6 py-10 text-sm text-cream/60">
-          <div className="lx-logo"><img src="/logo.png" alt="" /><span>&copy; {new Date().getFullYear()} {SITE.name}</span></div>
+          <div className="lx-logo"><img src="/logo-sm.webp" width="333" height="240" alt="" /><span>&copy; {new Date().getFullYear()} {SITE.name}</span></div>
           <nav className="flex flex-wrap gap-6" aria-label="Footer">
             <a href="#sports" className="hover:text-cream">Sports</a><a href="#faq" className="hover:text-cream">FAQ</a><Link to="/privacy" className="hover:text-cream">Privacy</Link><Link to="/login" className="hover:text-cream">Sign in</Link>
           </nav>

@@ -37,6 +37,8 @@ html { background: var(--color-page); color: #0a0a0a; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0; }
 ::selection { background: var(--color-brand); color: #0a0a0a; }
+/* white screen before the first-visit intro starts (set by a small script in the home page HTML) */
+.gsa-cover body::before { content: ''; position: fixed; inset: 0; z-index: 199; background: #fff; }
 * { scrollbar-width: thin; scrollbar-color: #b9c5dc transparent; }
 
 .hero-bg { background: var(--color-ink); }

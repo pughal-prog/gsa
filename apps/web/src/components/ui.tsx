@@ -232,5 +232,5 @@ export function AuthImg({ k, alt, className }: { k?: string | null; alt: string;
 }
 
 export const Logo = ({ small, className }: { small?: boolean; className?: string }) => (
-  <img src="/logo.png" alt="Global Sports Academy" className={cx(small ? 'h-14' : 'h-24', 'w-auto', className)} />
+  <img src="/logo-sm.webp" width="333" height="240" alt="Global Sports Academy" className={cx(small ? 'h-14' : 'h-24', 'w-auto', className)} />
 )

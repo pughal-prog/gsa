@@ -15,7 +15,7 @@ export default function Privacy() {
   return (
     <div className="lx">
       <header className="lx-wrap flex h-16 items-center justify-between">
-        <Link to="/" className="lx-logo"><img src="/logo.png" alt="" /><span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-cream/55">Academy</span></span></Link>
+        <Link to="/" className="lx-logo"><img src="/logo-sm.webp" width="333" height="240" alt="" /><span className="font-display text-[15px] font-bold leading-tight">Global Sports<br /><span className="text-cream/55">Academy</span></span></Link>
         <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-cream/65 hover:text-cream"><ArrowLeft size={16} /> Back to website</Link>
       </header>
       <main className="lx-wrap max-w-3xl py-16 sm:py-24">
